@@ -4,6 +4,8 @@ const bool = z.enum(['true', 'false']).default('false').transform((v) => v === '
 
 const schema = z.object({
   GEMINI_API_KEY: z.string().min(10).optional(),
+  // Optional second key. Used only when the main key is refused (no credit, over its limit); the main key is always tried first.
+  GEMINI_API_KEY_BACKUP: z.string().min(10).optional(),
   CHAT_MODEL: z.string().default('gemini-3.5-flash-lite'),
   EMBED_MODEL: z.string().default('gemini-embedding-2'),
   PORT: z.coerce.number().int().default(8787),

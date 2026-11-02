@@ -26,32 +26,67 @@ function spend(): void {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
-async function post(path: string, body: unknown, attempt = 0): Promise<any> {
-  const key = config.GEMINI_API_KEY
-  if (!key) throw new Error('GEMINI_API_KEY is not set')
+interface KeySlot { label: 'main' | 'backup'; key: string }
+
+/** Statuses that mean "this key cannot answer right now", so the backup key should try instead. */
+const isRefusal = (status: number) => status === 402 || status === 403 || status === 429 || status >= 500
+
+// A key with no credit stays unused for a while, so every question does not first fail on it.
+const NO_CREDIT_PAUSE_MS = 5 * 60_000
+const pausedUntil = new Map<string, number>()
+
+function keysToTry(): KeySlot[] {
+  const all: KeySlot[] = []
+  if (config.GEMINI_API_KEY) all.push({ label: 'main', key: config.GEMINI_API_KEY })
+  if (config.GEMINI_API_KEY_BACKUP) all.push({ label: 'backup', key: config.GEMINI_API_KEY_BACKUP })
+  const now = Date.now()
+  const ready = all.filter((k) => (pausedUntil.get(k.label) ?? 0) <= now)
+  return ready.length ? ready : all
+}
+
+/** Tries the main key first; if Google refuses it, asks again with the backup key (when one is set). */
+async function post(path: string, body: unknown): Promise<any> {
+  const slots = keysToTry()
+  if (!slots.length) throw new Error('GEMINI_API_KEY is not set')
+  for (const [i, slot] of slots.entries()) {
+    const last = i === slots.length - 1
+    try {
+      return await postWith(slot, last, path, body)
+    } catch (err) {
+      if (last || !(err instanceof GeminiError) || !isRefusal(err.status)) throw err
+      if (err.status === 402) pausedUntil.set(slot.label, Date.now() + NO_CREDIT_PAUSE_MS)
+      console.log(JSON.stringify({ evt: 'ai_key_fallback', from: slot.label, status: err.status }))
+    }
+  }
+  throw new Error('no Gemini key available')
+}
+
+async function postWith(slot: KeySlot, last: boolean, path: string, body: unknown, attempt = 0): Promise<any> {
   spend()
   // One line per model call, so the real number of calls (and so the cost) can be counted from the logs.
-  console.log(JSON.stringify({ evt: 'ai_call', kind: path.includes('embed') ? 'embed' : 'generate', attempt }))
+  console.log(JSON.stringify({ evt: 'ai_call', kind: path.includes('embed') ? 'embed' : 'generate', attempt, key: slot.label }))
   let res: Response
   try {
     res = await fetch(`${BASE}/${path}`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+      headers: { 'content-type': 'application/json', 'x-goog-api-key': slot.key },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(25_000),
     })
   } catch (err) {
-    if (attempt < 2) { await sleep(400 * 2 ** attempt); return post(path, body, attempt + 1) }
+    if (attempt < 2) { await sleep(400 * 2 ** attempt); return postWith(slot, last, path, body, attempt + 1) }
     throw new GeminiError(0, `network error: ${(err as Error).message}`)
   }
   if (res.ok) return res.json()
   const errText = await res.text()
-  if ((res.status === 429 || res.status >= 500) && attempt < config.GEMINI_MAX_ATTEMPTS - 1) {
+  // With a backup key still to try, a limit on this key is not waited out: the backup answers now.
+  const waitIfLimited = last || res.status >= 500
+  if ((res.status === 429 || res.status >= 500) && waitIfLimited && attempt < config.GEMINI_MAX_ATTEMPTS - 1) {
     const hinted = Number(errText.match(/"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"/)?.[1]) * 1000
     const wait = Number.isFinite(hinted) ? hinted + 500 : 600 * 2 ** attempt + Math.random() * 300
     if (wait <= config.GEMINI_MAX_RETRY_WAIT_MS) {
       await sleep(wait)
-      return post(path, body, attempt + 1)
+      return postWith(slot, last, path, body, attempt + 1)
     }
   }
   throw new GeminiError(res.status, errText.slice(0, 1500))
