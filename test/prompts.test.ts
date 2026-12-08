@@ -10,7 +10,7 @@ describe('answer prompt language handling', () => {
   it('adds the Arabic rules and the website glossary for Arabic conversations', () => {
     const ar = answerSystem('ar')
     expect(ar).toContain('ARABIC REPLIES')
-    expect(ar).toContain('مقدم الخدمة')
+    expect(ar).toContain('الأنشطة الخدمية')
     expect(ar).toContain('مدير العقارات')
     expect(ar).toContain('Western digits')
   })

@@ -31,7 +31,7 @@ In the Accez property management system you can log in with your email and passw
 <!-- src: PMS-008, PMS-009, PMS-010 -->
 
 ## What user types does the Accez property management system have?
-The Accez property management system serves three kinds of users: the property manager (the company account), unit owners and staff. Staff and unit owners do not sign up themselves; the property manager invites them. Service providers use their own separate app, and a service provider who logs in here is redirected there.
+The Accez property management system serves three kinds of users: the property manager (the company account), unit owners and staff. Staff and unit owners do not sign up themselves; the property manager invites them. Service businesses use 3eesh.life, a separate solution with its own partner portal, and a 3eesh.life business account that signs in here is redirected there.
 <!-- src: PMS-020, PMS-509, PMS-004 -->
 
 ## How do staff members and unit owners get access?
@@ -658,8 +658,8 @@ In the Accez property management system, a property manager can book a service f
 In the Accez property management system, service reservations appear in a table you can filter by All, Confirmed, Pending Payment or Canceled and search. A property manager can re-send the payment email for unpaid ones, and can assign a service reservation to a staff member and reassign it. A warning appears if that staff member is busy.
 <!-- src: PMS-276, PMS-277 -->
 
-## Do service providers use the same app?
-No. In the Accez property management system, service providers have their own separate app. The property manager portal has no provider menu, and a service provider who logs in here is redirected to the provider domain. Property managers, unit owners and staff use the property management portal.
+## Do 3eesh.life businesses use the same app as property managers?
+No. Service businesses use 3eesh.life, a separate solution with its own partner portal at https://partners.3eesh.life/sp/login. The Accez property manager portal has no 3eesh.life menu, and a 3eesh.life business account that signs in here is redirected to the 3eesh.life partner portal. Property managers, unit owners and staff use the property management portal.
 <!-- src: PMS-509, PMS-020 -->
 
 ## What does the property manager dashboard show?

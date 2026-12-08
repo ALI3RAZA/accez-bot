@@ -48,7 +48,11 @@ describe('knowledge base lint', () => {
   const forbidden: [string, RegExp][] = [
     ['"400+" channels (owner ruled it out)', /\b400\s*(\+|plus)/i],
     ['Checkout.com (not used)', /checkout\.com/i],
-    ['unverified PM paid-plan prices', /SAR\s?(40|150)\b/],
+    ['retired 3eesh.life plans or prices: Starter, Pro, SAR 75, SAR 184 (owner ruling D-29)', /\b(starter|pro) plan|SAR\s?(75|184)\b/i],
+    ['the old provider address or "Accez service provider" name (owner ruling D-29)', /provider\.accez\.cloud|Accez service provider|service provider portal|Accez marketplace/i],
+    ['a list of trades as who 3eesh.life is for (owner ruling D-29)', /\b(salons?|barbers?|spas?|clinics?|trainers?|coaches)\b/i],
+    ['automatic appointment reminders (owner ruling D-29)', /appointment reminder|(sends?|automatic)[^.]{0,40}(?<!check-in )\breminders?\b|customers? receive reminders/i],
+    ['a 3eesh.life Free plan staff or service limit (owner ruling D-29)', /\b\d+\s*services\b|\b(?!2\b)\d+\s*(staff|team members|staff members)\b/i],
     ['unverified transaction tax rates', /2\.5\s*(percent|%)/i],
     ['GDPR/PDPL/encryption claims (open question)', /\b(GDPR|PDPL)\b|encrypt/i],
     ['support hours / 24-7 claims (open question)', /24\s*\/\s*7|business hours.*(am|pm)/i],

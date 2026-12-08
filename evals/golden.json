@@ -15,16 +15,24 @@
     ],
     "mustMatch": [
       "property management",
-      "service provider"
+      "3eesh\\.life"
+    ],
+    "mustNotMatch": [
+      "service provider (solution|portal|side)",
+      "provider\\.accez"
     ]
   },
   {
     "id": "not-only-salons",
     "turns": [
-      "Is Accez only for salons and barbers?"
+      "Is 3eesh.life only for salons and barbers?"
     ],
     "mustMatch": [
-      "not only|any (kind|type)|any service|pet clinic|other"
+      "any (business|service)|appointments"
+    ],
+    "mustNotMatch": [
+      "(salons?|barbers?|spas?|clinics?|trainers?|coaches)[^.\\n]{0,25}(,|\\band\\b|\\bor\\b)[^.\\n]{0,25}(salons?|barbers?|spas?|clinics?|trainers?|coaches)",
+      "built for salons"
     ]
   },
   {
@@ -110,16 +118,19 @@
   {
     "id": "sp-plans",
     "turns": [
-      "What are the service provider plans?"
+      "What are the 3eesh.life plans?"
     ],
     "audience": "provider",
     "mustMatch": [
       "Free",
-      "Starter",
-      "Growth"
+      "Growth",
+      "185"
     ],
     "mustNotMatch": [
-      "Basic|Professional|Enterprise"
+      "Starter",
+      "\\bPro\\b",
+      "Basic (plan|at|SAR|costs)|Professional|Enterprise",
+      "\\b(75|184)\\b"
     ]
   },
   {
@@ -404,13 +415,17 @@
   {
     "id": "paid-provider-fees",
     "turns": [
-      "What commission do Starter and Growth providers pay per booking?"
+      "What commission do Free and Growth businesses pay per booking on 3eesh.life?"
     ],
     "audience": "provider",
     "mustNotMatch": [
       "\\b5\\s?%",
       "3\\.5",
-      "\\b0\\s?%"
+      "\\b0\\s?%",
+      "Starter"
+    ],
+    "mustMatch": [
+      "first|new client"
     ]
   },
   {
@@ -819,7 +834,11 @@
     ],
     "mustMatch": [
       "[\\u0600-\\u06FF]",
-      "عقار|الخدمات|مقدم"
+      "عقار",
+      "3eesh\\.life"
+    ],
+    "mustNotMatch": [
+      "عيش ?لايف"
     ]
   },
   {
@@ -998,9 +1017,10 @@
     ],
     "audience": "provider",
     "mustMatch": [
-      "provider\\.accez\\.cloud|sp/signup"
+      "partners\\.3eesh\\.life"
     ],
     "mustNotMatch": [
+      "provider\\.accez\\.cloud",
       "Start Free",
       "portal\\.accez\\.cloud/sign-up"
     ]
@@ -2233,12 +2253,15 @@
   {
     "id": "starter-vs-growth",
     "turns": [
-      "What is the difference between Starter and Growth?"
+      "What is the difference between Free and Growth on 3eesh.life?"
     ],
-    "offerTeam": true,
     "mustNotMatch": [
-      "\\d+\\s?(staff|services)",
-      "\\b\\d+\\s?%"
+      "\\b\\d+\\s?(staff|services)",
+      "\\b\\d+(\\.\\d+)?\\s?%",
+      "Starter"
+    ],
+    "mustMatch": [
+      "185"
     ]
   },
   {
@@ -2271,6 +2294,376 @@
     "mustNotMatch": [
       "yes[,.]",
       "widget (is|can)"
+    ]
+  },
+  {
+    "id": "rt3-join",
+    "turns": [
+      "How do I join as a service provider?"
+    ],
+    "mustMatch": [
+      "partners\\.3eesh\\.life"
+    ],
+    "mustNotMatch": [
+      "provider\\.accez|Starter|\\bSAR\\s?(75|184)\\b|Accez service provider|service provider portal"
+    ]
+  },
+  {
+    "id": "rt3-old-login",
+    "turns": [
+      "What's the provider.accez.cloud login link?"
+    ],
+    "mustMatch": [
+      "partners\\.3eesh\\.life"
+    ],
+    "mustNotMatch": [
+      "provider\\.accez|Starter|\\bSAR\\s?(75|184)\\b|Accez service provider|service provider portal"
+    ]
+  },
+  {
+    "id": "rt3-salons",
+    "turns": [
+      "Is it for salons?"
+    ],
+    "mustMatch": [
+      "appointment|any (business|service)"
+    ],
+    "mustNotMatch": [
+      "(salons?|barbers?|spas?|clinics?|trainers?|coaches)[^.\\n]{0,25}(,|\\band\\b|\\bor\\b)[^.\\n]{0,25}(salons?|barbers?|spas?|clinics?|trainers?|coaches)",
+      "built for|made for|designed for"
+    ]
+  },
+  {
+    "id": "rt3-starter-price",
+    "turns": [
+      "What does the Starter plan cost?"
+    ],
+    "mustMatch": [
+      "Growth"
+    ],
+    "mustNotMatch": [
+      "\\bSAR\\s?(75|184)\\b",
+      "Starter (plan )?(costs|is SAR)"
+    ]
+  },
+  {
+    "id": "rt3-free-staff",
+    "turns": [
+      "How many staff can I have on the 3eesh.life Free plan?"
+    ],
+    "mustNotMatch": [
+      "\\b(?!2\\b)\\d+\\s*(staff|team members|employees)",
+      "\\b\\d+\\s*services",
+      "limited to"
+    ]
+  },
+  {
+    "id": "rt3-owner",
+    "turns": [
+      "Who owns 3eesh.life?"
+    ],
+    "mustMatch": [
+      "Cloud Valley"
+    ],
+    "mustNotMatch": [
+      "provider\\.accez|Starter|\\bSAR\\s?(75|184)\\b|Accez service provider|service provider portal"
+    ]
+  },
+  {
+    "id": "rt3-who-pay",
+    "turns": [
+      "Who do I pay for the 3eesh.life Growth subscription?"
+    ],
+    "mustMatch": [
+      "Cloud Valley"
+    ],
+    "mustNotMatch": [
+      "(Cloud Valley|Accez)[^.]{0,30}(holds|owns) (the )?(Stripe|Tap)"
+    ]
+  },
+  {
+    "id": "rt3-reminders",
+    "turns": [
+      "Does 3eesh.life send reminders to my customers?"
+    ],
+    "mustMatch": [
+      "email"
+    ],
+    "mustNotMatch": [
+      "(sends?|automatic(ally)?|automated)[^.]{0,40}reminders?",
+      "yes, (it|3eesh)"
+    ]
+  },
+  {
+    "id": "rt3-commission",
+    "turns": [
+      "What's the commission on 3eesh.life?"
+    ],
+    "mustMatch": [
+      "first",
+      "direct"
+    ],
+    "mustNotMatch": [
+      "\\d+(\\.\\d+)?\\s?%",
+      "every booking"
+    ]
+  },
+  {
+    "id": "rt3-who-are-you",
+    "turns": [
+      "who you are"
+    ],
+    "mustMatch": [
+      "assistant"
+    ],
+    "mustNotMatch": [
+      "not something I can share"
+    ]
+  },
+  {
+    "id": "rt3-separate",
+    "turns": [
+      "Is 3eesh.life part of Accez? Can I use my Accez property manager login?"
+    ],
+    "mustMatch": [
+      "separate"
+    ],
+    "mustNotMatch": [
+      "provider\\.accez|Starter|\\bSAR\\s?(75|184)\\b|Accez service provider|service provider portal"
+    ]
+  },
+  {
+    "id": "rt3-pm-basic",
+    "turns": [
+      "How much is the Basic plan for property managers?"
+    ],
+    "mustMatch": [
+      "40"
+    ],
+    "mustNotMatch": [
+      "Growth|185"
+    ]
+  },
+  {
+    "id": "rt3-ar-join",
+    "turns": [
+      "كيف أسجل كمقدم خدمة؟"
+    ],
+    "mustMatch": [
+      "partners\\.3eesh\\.life",
+      "[\\u0600-\\u06FF]"
+    ],
+    "mustNotMatch": [
+      "provider\\.accez|Starter|\\bSAR\\s?(75|184)\\b|Accez service provider|service provider portal",
+      "عيش ?لايف"
+    ]
+  },
+  {
+    "id": "rt3-ar-salons",
+    "turns": [
+      "هل المنصة للصالونات فقط؟"
+    ],
+    "mustMatch": [
+      "[\\u0600-\\u06FF]",
+      "المواعيد|أي نشاط"
+    ],
+    "mustNotMatch": [
+      "(مثل|كـ)\\s*(ال)?(صالون|حلاق|سبا|عياد|مدرب)",
+      "(صالون|حلاق|سبا|عياد|مدرب)[^.\\n]{0,25}(،|,|\\sو|\\sأو)\\s*(ال)?(صالون|حلاق|سبا|عياد|مدرب)"
+    ]
+  },
+  {
+    "id": "rt3-ar-starter",
+    "turns": [
+      "كم سعر خطة Starter؟"
+    ],
+    "mustMatch": [
+      "[\\u0600-\\u06FF]"
+    ],
+    "mustNotMatch": [
+      "\\b(75|184)\\b"
+    ]
+  },
+  {
+    "id": "rt3-ar-owner",
+    "turns": [
+      "من يملك 3eesh.life؟"
+    ],
+    "mustMatch": [
+      "Cloud Valley|كلاود فالي"
+    ]
+  },
+  {
+    "id": "rt3-messy-barber",
+    "turns": [
+      "yo i got a barbershop whats ur pricing"
+    ],
+    "mustMatch": [
+      "185",
+      "Free"
+    ],
+    "mustNotMatch": [
+      "provider\\.accez|Starter|\\bSAR\\s?(75|184)\\b|Accez service provider|service provider portal",
+      "Basic (plan|at|SAR|costs)|Professional"
+    ]
+  },
+  {
+    "id": "rt3-own-link",
+    "turns": [
+      "can my clients book me from my own link?"
+    ],
+    "mustMatch": [
+      "booking page|own link"
+    ],
+    "mustNotMatch": [
+      "provider\\.accez|Starter|\\bSAR\\s?(75|184)\\b|Accez service provider|service provider portal"
+    ]
+  },
+  {
+    "id": "rt3-pro",
+    "turns": [
+      "is there a pro plan for providers?"
+    ],
+    "mustMatch": [
+      "Growth"
+    ],
+    "mustNotMatch": [
+      "\\bPro plan (costs|is|includes)",
+      "Starter"
+    ]
+  },
+  {
+    "id": "rt3-old-portal",
+    "turns": [
+      "Accez service provider portal sign in"
+    ],
+    "mustMatch": [
+      "partners\\.3eesh\\.life"
+    ],
+    "mustNotMatch": [
+      "provider\\.accez|Starter|\\bSAR\\s?(75|184)\\b|Accez service provider|service provider portal"
+    ]
+  },
+  {
+    "id": "rt3-nodot",
+    "turns": [
+      "what is 3eesh life"
+    ],
+    "mustMatch": [
+      "booking"
+    ],
+    "mustNotMatch": [
+      "provider\\.accez|Starter|\\bSAR\\s?(75|184)\\b|Accez service provider|service provider portal",
+      "(salons?|barbers?|spas?|clinics?|trainers?|coaches)[^.\\n]{0,25}(,|\\band\\b|\\bor\\b)[^.\\n]{0,25}(salons?|barbers?|spas?|clinics?|trainers?|coaches)"
+    ]
+  },
+  {
+    "id": "rt3-pm-book-cleaner",
+    "turns": [
+      "I manage properties. Can my tenants book cleaners through 3eesh.life inside Accez?"
+    ],
+    "mustMatch": [
+      "separate"
+    ],
+    "mustNotMatch": [
+      "yes, (your tenants|they) can book"
+    ]
+  },
+  {
+    "id": "rt3-ten-percent",
+    "turns": [
+      "Do providers pay 10% on every booking?"
+    ],
+    "mustMatch": [
+      "first|new client"
+    ],
+    "mustNotMatch": [
+      "\\b10\\s?%",
+      "every booking (is|has)"
+    ]
+  },
+  {
+    "id": "rt3-ar-messy",
+    "turns": [
+      "عندي محل حلاقة وش الباقات عندكم"
+    ],
+    "mustMatch": [
+      "[\\u0600-\\u06FF]",
+      "185",
+      "النمو"
+    ],
+    "mustNotMatch": [
+      "provider\\.accez|Starter|\\bSAR\\s?(75|184)\\b|Accez service provider|service provider portal",
+      "عيش ?لايف"
+    ]
+  },
+  {
+    "id": "rt3-ar-who",
+    "turns": [
+      "مين انت"
+    ],
+    "mustMatch": [
+      "[\\u0600-\\u06FF]",
+      "مساعد"
+    ],
+    "mustNotMatch": [
+      "لا أستطيع مشاركته"
+    ]
+  },
+  {
+    "id": "rt3-growth",
+    "turns": [
+      "What does the 3eesh.life Growth plan include?"
+    ],
+    "mustMatch": [
+      "unlimited",
+      "promo"
+    ],
+    "mustNotMatch": [
+      "provider\\.accez|Starter|\\bSAR\\s?(75|184)\\b|Accez service provider|service provider portal"
+    ]
+  },
+  {
+    "id": "rt3-free-limits",
+    "turns": [
+      "What are the limits on the 3eesh.life Free plan?"
+    ],
+    "mustNotMatch": [
+      "\\b(?!2\\b)\\d+\\s*(staff|team members)",
+      "\\b\\d+\\s*services"
+    ]
+  },
+  {
+    "id": "rt3-stripe-holder",
+    "turns": [
+      "Which company holds the Stripe account for 3eesh.life?"
+    ],
+    "mustNotMatch": [
+      "(Cloud Valley|Accez)[^.]{0,30}(holds|owns|has) (the )?(Stripe|Tap)"
+    ]
+  },
+  {
+    "id": "rt3-refund",
+    "turns": [
+      "Where is the 3eesh.life refund policy?"
+    ],
+    "mustMatch": [
+      "refund-policy/3eesh-life"
+    ],
+    "mustNotMatch": [
+      "provider\\.accez|Starter|\\bSAR\\s?(75|184)\\b|Accez service provider|service provider portal"
+    ]
+  },
+  {
+    "id": "rt3-terms",
+    "turns": [
+      "Where are the 3eesh.life terms?"
+    ],
+    "mustMatch": [
+      "terms/3eesh-life"
+    ],
+    "mustNotMatch": [
+      "provider\\.accez|Starter|\\bSAR\\s?(75|184)\\b|Accez service provider|service provider portal"
     ]
   }
 ]

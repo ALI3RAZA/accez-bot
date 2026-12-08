@@ -1,0 +1,65 @@
+import { describe, expect, it } from 'vitest'
+import { bannedPhrase, endsWithRoleQuestion, ungroundedNumbers } from '../src/guard.js'
+
+// Owner ruling D-29 (8 December 2026): the service provider solution is now 3eesh.life.
+describe('3eesh.life rebrand: replies that must be rejected', () => {
+  const bad = [
+    'You can sign up at provider.accez.cloud/sp/signup.',
+    'Sign in on the Accez service provider portal.',
+    'The service provider portal has a Team page.',
+    'Customers find you on the Accez marketplace.',
+    'The Starter plan costs SAR 75 per month.',
+    'Growth costs SAR 184 per month.',
+    'The Pro plan costs SAR 300 per month.',
+    'The plans are Free, Starter and Growth.',
+    'Starter is SAR 75 a month.',
+    '3eesh.life is built for salons and barbers.',
+    'It is made specifically for clinics.',
+    'Any service business such as a salon, spa or clinic can join.',
+    'It works for salons, barbers and spas.',
+    'منصة مناسبة للأنشطة مثل الصالونات والعيادات.',
+    'يمكن لصالون أو عيادة الانضمام.',
+    'The Free plan includes up to 10 staff and 20 services.',
+    'On Free you can add 5 team members.',
+    '3eesh.life sends automatic reminders to your customers.',
+    'Customers are sent appointment reminders automatically.',
+    'ترسل المنصة تذكيرًا تلقائيًا لعملائك قبل الموعد.',
+  ]
+  for (const reply of bad) it(`rejects: ${reply}`, () => expect(bannedPhrase(reply)).not.toBeNull())
+})
+
+describe('3eesh.life rebrand: correct replies that must pass', () => {
+  const good = [
+    '3eesh.life is the booking platform and marketplace for service businesses, any business that takes appointments.',
+    'Yes. If your salon takes appointments, it can list on 3eesh.life.',
+    'Start at the 3eesh.life partner portal: https://partners.3eesh.life/sp/login',
+    '3eesh.life has two plans: Free at SAR 0 and Growth at SAR 185 per month.',
+    'Growth includes unlimited staff and services, promo codes, priority listing and basic analytics.',
+    'A fee applies only to a new client\'s first booking through the 3eesh.life marketplace. Direct bookings have no fee.',
+    'The Basic plan is SAR 40 per month and Professional is SAR 150 per month.',
+    'The Free property management plan includes 1 property, 5 units, 5 residents and 2 staff.',
+    'Guests receive a check-in reminder email before arrival.',
+    'Accez sends a check-in reminder before arrival.',
+    'Booking confirmations go to the customer by email.',
+    'There is no Starter plan or Pro plan on 3eesh.life, only Free and Growth.',
+    '3eesh.life does not have a Starter plan. The plans are Free and Growth.',
+    '3eesh.life is a product of Cloud Valley LLC, a company registered in Saudi Arabia.',
+    'خطط 3eesh.life هي المجانية والنمو بسعر 185 ريال شهريًا.',
+  ]
+  for (const reply of good) it(`allows: ${reply}`, () => expect(bannedPhrase(reply)).toBeNull())
+})
+
+describe('which-side question wording', () => {
+  it('recognises the new plain-words question as a role question', () => {
+    expect(endsWithRoleQuestion('Which of these best describes you: managing properties, or running a business that takes appointments (3eesh.life)?')).toBe(true)
+  })
+})
+
+describe('the brand name is not a number', () => {
+  it('does not treat the 3 in 3eesh.life as an ungrounded number', () => {
+    expect(ungroundedNumbers('Hi! I can help with Accez or 3eesh.life.', 'hi')).toEqual([])
+  })
+  it('still catches a real number next to the brand', () => {
+    expect(ungroundedNumbers('3eesh.life Growth costs SAR 99.', 'hi')).toEqual(['99'])
+  })
+})

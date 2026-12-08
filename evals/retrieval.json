@@ -113,8 +113,8 @@
   "audience": "provider",
   "expect": [
    "What is Accez",
-   "The service provider side",
-   "Is a service provider only a salon or barber"
+   "The 3eesh.life side for service businesses",
+   "Who can join 3eesh.life?"
   ]
  },
  {
@@ -122,17 +122,16 @@
   "q": "I run a pet clinic. Can I join?",
   "audience": "provider",
   "expect": [
-   "Is a service provider only a salon or barber",
-   "What kinds of businesses can list on the Accez marketplace?"
+   "Who can join 3eesh.life?"
   ]
  },
  {
   "id": "r24",
-  "q": "How much do Starter and Growth cost?",
+  "q": "How much does the 3eesh.life Growth plan cost?",
   "audience": "provider",
   "expect": [
-   "How much do the Starter and Growth plans cost per month?",
-   "Service provider plans and prices"
+   "What plans does 3eesh.life have?",
+   "3eesh.life plans and prices"
   ]
  },
  {
@@ -140,7 +139,7 @@
   "q": "How do I sign up as a provider?",
   "audience": "provider",
   "expect": [
-   "How do I sign up as a service provider on Accez?",
+   "How do I sign up for 3eesh.life? How do I register my business?",
    "How to sign up and sign in"
   ]
  },
@@ -149,7 +148,7 @@
   "q": "Does my business go live straight away or is it approved first?",
   "audience": "provider",
   "expect": [
-   "When does my business show up on the marketplace?"
+   "When does my business show up on the 3eesh.life marketplace?"
   ]
  },
  {
@@ -174,7 +173,7 @@
   "audience": "provider",
   "expect": [
    "What can my staff see and do in the portal?",
-   "Can I add staff members to my provider account?"
+   "Can I add staff members to my 3eesh.life account?"
   ]
  },
  {

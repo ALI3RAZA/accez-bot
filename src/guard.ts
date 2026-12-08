@@ -35,9 +35,13 @@ export function fold(s: string): string {
 const norm = (s: string) => s.replace(/,/g, '')
 
 /** Numbers in the reply that appear nowhere in the text the reply was allowed to draw on. */
+// The "3" in the brand name 3eesh.life is not a number.
+const BRAND = /3eesh/gi
+const numbersIn = (s: string) => (fold(s).replace(BRAND, 'eesh').match(NUMBER_RE) ?? []).map(norm)
+
 export function ungroundedNumbers(reply: string, grounding: string): string[] {
-  const known = new Set((fold(grounding).match(NUMBER_RE) ?? []).map(norm))
-  return [...new Set((fold(reply).match(NUMBER_RE) ?? []).map(norm))].filter((n) => !known.has(n))
+  const known = new Set(numbersIn(grounding))
+  return [...new Set(numbersIn(reply))].filter((n) => !known.has(n))
 }
 
 const NUMBER_WORDS = 'one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|twenty[- ]five|thirty|forty|fifty|hundred'
@@ -58,6 +62,25 @@ const BANNED = [
   /\d+(\.\d+)?\s?%\s*(of|on|per|from)\s+(each|every|the|your|a|any)?\s*(booking|transaction|sale|payment|reservation|order)s?/i,
   /(رسوم|عمولة)[^.\n]{0,60}\d+(\.\d+)?\s?%|\d+(\.\d+)?\s?%[^.\n]{0,60}(رسوم|عمولة)/,
   /(رسوم|عمولة)[^.\n]{0,60}(بالمئة|بالمائة|في المئة|في المائة)/,
+  // 3eesh.life rebrand (owner ruling D-29): the old name and address, retired plans and prices, trade lists, Free plan limits, reminders.
+  /provider\.accez\.cloud/i,
+  /\bAccez(?:'s)?\s+(?:service[- ]providers?|providers?)\s+(?:solution|portal|marketplace|side|plans?|accounts?|app|platform)/i,
+  /\b(?:service[- ]provider|provider)\s+portal\b/i,
+  /\bAccez marketplace\b/i,
+  // Starter and Pro do not exist: block them being priced, described or listed as a plan, but allow "there is no Starter plan".
+  /\b(?:starter|pro)\b(?:\s+plans?)?\s+(?:costs?|is|includes?|has|gives|offers|at|for)\b[^.\n]{0,30}(?:SAR|\d|riyal|month|staff|services|fee)/i,
+  /\b(?:free|growth)\s*,\s*(?:starter|pro)\b|\b(?:starter|pro)\s*(?:,|and)\s*growth\b/i,
+  /\bSAR\s?(?:75|184)\b|\b(?:75|184)\s?(?:SAR|riyals?|ريال)/i,
+  /\b(?:built|made|designed|aimed|tailored|perfect|ideal|created)\s+(?:especially\s+|specifically\s+|mainly\s+)?for\s+(?:salons?|barbers?|barber ?shops?|spas?|clinics?|coaches|(?:personal |fitness )?trainers?|beauty)/i,
+  /\b(?:such as|like|including|e\.g\.?)\s+(?:a\s+|an\s+)?(?:salons?|barbers?|barber ?shops?|spas?|clinics?|gyms?|(?:personal |fitness )?trainers?|coaches)\b/i,
+  /\b(?:salons?|barbers?|barber ?shops?|spas?|clinics?|gyms?|trainers?|coaches)\b[^.\n]{0,25}(?:,|\band\b|\bor\b)[^.\n]{0,25}\b(?:salons?|barbers?|barber ?shops?|spas?|clinics?|gyms?|trainers?|coaches)\b/i,
+  /(?:مثل|كـ|ومنها|منها)\s*(?:ال)?(?:صالون|حلاق|سبا|عياد|مدرب|نواد|الصالونات)/,
+  /(?:صالون|حلاق|سبا|عياد|مدرب)[^.\n]{0,25}(?:،|,|\sو|\sأو)\s*(?:ال)?(?:صالون|حلاق|سبا|عياد|مدرب)/,
+  // A staff or service count is only ever the property management Free plan's "2 staff": any other count is a 3eesh.life limit.
+  /\b\d+\s*services\b/i,
+  /\b(?!2\b)\d+\s*(?:staff|team members|staff members|employees)\b/i,
+  /\b(?:send|sends|sent|sending|automatic(?:ally)?|automated)\b[^.\n]{0,40}(?<!check-in )\breminders?\b/i,
+  /(?:ترسل|يرسل|تُرسل|يُرسل|إرسال|تلقائي)[^.\n]{0,40}تذكير(?![^.\n]{0,20}الوصول)/,
 ]
 
 export function bannedPhrase(reply: string): string | null {
@@ -141,7 +164,7 @@ export function looksLikeCodeOrFile(msg: string): boolean {
  * Removes a trailing "are you a property manager or a provider?" question. Used when the facts are the same for everyone, so asking
  * is just friction. Works on a final paragraph or a final sentence, in English and Arabic.
  */
-const ROLE_QUESTION = /(manage propert|run a (service )?business|property manager|service provider|salon|barber|clinic|rentals? or hotels?|تدير عقارات|مدير عقارات|مقدم خدمة|يقدم خدمات|صالون|عيادة)/i
+const ROLE_QUESTION = /(manage propert|run a (service )?business|property manager|service provider|takes? appointments|3eesh|salon|barber|clinic|rentals? or hotels?|تدير عقارات|مدير عقارات|مقدم خدمة|يقدم خدمات|بالمواعيد|نشاط خدمي|صالون|عيادة)/i
 const isRoleQuestion = (t: string) => /[?؟]\s*$/.test(t) && ROLE_QUESTION.test(t)
 
 /** True when the reply ends by asking which side the visitor is on, so the widget can show the choices as buttons. */

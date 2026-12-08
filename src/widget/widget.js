@@ -11,14 +11,14 @@
       greeting: app.dataset.greeting,
       chips: [
         ['I manage properties', 'I manage properties and want to learn about the Accez property management system'],
-        ['I run a service business', 'I run a business that takes bookings for services and want to learn how Accez works for me'],
+        ['I run a service business', 'I run a business that takes appointments and want to learn how 3eesh.life works for me'],
         ['Pricing and plans', 'How much does Accez cost?'],
         ['Talk to the team', "I'd like to talk to the Accez team"],
       ],
       talkTeam: 'Talk to the team', rate: "You're sending messages quickly. Give me a moment and try again.",
       error: 'Something went wrong on my side. Please try again in a moment.', network: "I couldn't reach the server. Please check your connection and try again.",
       f: { first: 'First name', last: 'Last name', email: 'Email', phone: 'Phone number', iam: 'I am a', company: 'Company', city: 'City', message: 'How can we help? (optional)', submit: 'Send to the team' },
-      roles: { property_manager: 'I manage properties (property manager, landlord, hotel)', property_owner: 'I own property', service_provider: 'I run a business that takes bookings (salon, barber, clinic...)', other: 'Something else' },
+      roles: { property_manager: 'I manage properties (property manager, landlord, hotel)', property_owner: 'I own property', service_provider: 'I run a business that takes appointments (3eesh.life)', other: 'Something else' },
       fieldNames: { firstName: 'first name', lastName: 'last name', email: 'email', phone: 'phone number', role: 'role', message: 'message' },
       retry: 'Please press the button once more.', formFail: 'We could not send that.', check: 'Please check:', formRate: 'Too many requests. Please try again later.', formConn: 'Connection problem. Please try again.',
       privacy: 'By sending your details you agree that the Accez team may contact you about your request. Your messages in this chat are stored to help us answer you.',
@@ -30,14 +30,14 @@
       greeting: 'مرحبًا بك! أنا مساعد أكسيز، ويسعدني مساعدتك اليوم. كيف يمكنني خدمتك؟',
       chips: [
         ['أدير عقارات', 'أدير عقارات وأريد معرفة المزيد عن نظام إدارة العقارات من أكسيز'],
-        ['لدي نشاط يقدم خدمات', 'لدي نشاط يقدم خدمات بالحجز وأريد معرفة كيف يعمل أكسيز لنشاطي'],
+        ['لدي نشاط خدمي', 'لدي نشاط يعمل بالمواعيد وأريد معرفة كيف تعمل منصة 3eesh.life لنشاطي'],
         ['الأسعار والخطط', 'كم تبلغ تكلفة أكسيز؟'],
         ['تحدث مع الفريق', 'أرغب في التحدث مع فريق أكسيز'],
       ],
       talkTeam: 'تحدث مع الفريق', rate: 'ترسل الرسائل بسرعة كبيرة. انتظر لحظة ثم حاول مرة أخرى.',
       error: 'حدث خطأ من جهتنا. يُرجى المحاولة بعد قليل.', network: 'تعذّر الوصول إلى الخادم. يُرجى التحقق من اتصالك ثم المحاولة مرة أخرى.',
       f: { first: 'الاسم الأول', last: 'اسم العائلة', email: 'البريد الإلكتروني', phone: 'رقم الجوال', iam: 'أنا', company: 'الشركة', city: 'المدينة', message: 'كيف يمكننا مساعدتك؟ (اختياري)', submit: 'إرسال إلى الفريق' },
-      roles: { property_manager: 'أدير عقارات (مدير عقارات، مالك مؤجّر، فندق)', property_owner: 'أملك عقارًا', service_provider: 'لدي نشاط يقدم خدمات بالحجز (صالون، حلاق، عيادة...)', other: 'غير ذلك' },
+      roles: { property_manager: 'أدير عقارات (مدير عقارات، مالك مؤجّر، فندق)', property_owner: 'أملك عقارًا', service_provider: 'لدي نشاط يعمل بالمواعيد (3eesh.life)', other: 'غير ذلك' },
       fieldNames: { firstName: 'الاسم الأول', lastName: 'اسم العائلة', email: 'البريد الإلكتروني', phone: 'رقم الجوال', role: 'الصفة', message: 'الرسالة' },
       retry: 'يُرجى الضغط على الزر مرة أخرى.', formFail: 'تعذّر إرسال بياناتك.', check: 'يُرجى مراجعة:', formRate: 'عدد الطلبات كبير. يُرجى المحاولة لاحقًا.', formConn: 'حدثت مشكلة في الاتصال. يُرجى المحاولة مرة أخرى.',
       privacy: 'بإرسال بياناتك فإنك توافق على أن يتواصل معك فريق أكسيز بخصوص طلبك. تُحفظ رسائلك في هذه المحادثة لمساعدتنا في الرد عليك.',
@@ -80,6 +80,45 @@
       ticketSent: 'تم إرسال تذكرتك. سيتواصل معك فريقنا قريبًا.',
     })
   }
+  // On the website's 3eesh.life pages the welcome and starter buttons are about 3eesh.life. The host page says which product a page is
+  // about (?product=3eesh in the address, then { type: 'accez-page', product } on every page change); the assistant stays the same.
+  const SITE = {
+    accez: { en: { greeting: STR.en.greeting, chips: STR.en.chips }, ar: { greeting: STR.ar.greeting, chips: STR.ar.chips } },
+    '3eesh': {
+      en: {
+        greeting: "Welcome! I'm Accez Assistant. Ask me anything about 3eesh.life: taking bookings, plans and prices, or how to get started.",
+        chips: [
+          ['How 3eesh.life works', 'How does 3eesh.life work for my business?'],
+          ['3eesh.life plans', 'What are the 3eesh.life plans and prices?'],
+          ['Get started', 'How do I get started on 3eesh.life?'],
+          ['Talk to the team', "I'd like to talk to the team about 3eesh.life"],
+        ],
+      },
+      ar: {
+        greeting: 'مرحبًا بك! أنا مساعد أكسيز. اسألني عن منصة 3eesh.life: استقبال الحجوزات، والخطط والأسعار، وكيفية البدء.',
+        chips: [
+          ['كيف تعمل 3eesh.life', 'كيف تعمل منصة 3eesh.life لنشاطي؟'],
+          ['خطط 3eesh.life', 'ما هي خطط 3eesh.life وأسعارها؟'],
+          ['كيف أبدأ', 'كيف أبدأ على منصة 3eesh.life؟'],
+          ['تحدث مع الفريق', 'أرغب في التحدث مع الفريق عن 3eesh.life'],
+        ],
+      },
+    },
+  }
+  // The two sides offered under a "which best describes you" question are always the same two, whatever the page.
+  const SIDES = { en: STR.en.chips.slice(0, 2), ar: STR.ar.chips.slice(0, 2) }
+  let product = 'accez', talked = false
+  function applyProduct(next) {
+    if (SUPPORT || !SITE[next] || next === product) return
+    product = next
+    for (const l of ['en', 'ar']) Object.assign(STR[l], SITE[next][l])
+    // Only before the visitor has said anything: an ongoing conversation is never rewritten.
+    if (!talked) {
+      if (greetEl) greetEl.innerHTML = format(t().greeting)
+      if (chips.children.length) showChips()
+    }
+  }
+
   let ticketPending = false, awaitingTicket = null
   const YES = /^\s*(yes|yeah|yep|ok|okay|sure|please|go ahead|raise it|نعم|ايوه|أيوه|اي|تمام|أكيد)/i
 
@@ -199,6 +238,7 @@
     if (!text || busy) return
     if (SUPPORT && ticketPending && YES.test(text)) { input.value = ''; user(text); raiseTicket(); return }
     busy = true
+    talked = true
     chips.replaceChildren()
     if (/[؀-ۿ]/.test(text) && lang !== 'ar') applyLang('ar')
     user(text)
@@ -236,7 +276,7 @@
 
   // Under a "which best describes you" question: the two sides as buttons (the first two starter buttons), shorter wording for the reply.
   function showSideChoices() {
-    chips.replaceChildren(...t().chips.slice(0, 2).map(([label]) => {
+    chips.replaceChildren(...SIDES[lang].map(([label]) => {
       const b = document.createElement('button')
       b.type = 'button'
       b.className = 'chip'
@@ -370,8 +410,10 @@
     if (e.source !== parent || !e.data) return
     if (e.data.type === 'accez-theme') applyTheme(e.data.theme)
     if (e.data.type === 'accez-lang' && (e.data.lang === 'ar' || e.data.lang === 'en') && e.data.lang !== lang) applyLang(e.data.lang)
+    if (e.data.type === 'accez-page' && typeof e.data.product === 'string') applyProduct(e.data.product)
   })
 
+  applyProduct(q.get('product') || 'accez')
   applyLang(lang)
   // Opened straight from a link such as /widget?open=1 (useful for testing).
   if (q.get('open') === '1') setOpen(true)

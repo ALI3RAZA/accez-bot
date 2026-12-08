@@ -182,10 +182,10 @@ Paid services are paid by card when you book them. Free services are reserved wi
 The Services area of the Accez resident portal lets you buy extras for your stay, and the charge is made instantly. The Extras tab is not available unless you have an active reservation to attach them to.
 <!-- src: RES-064, DOC-154 -->
 
-## Can I book services from the Accez marketplace?
+## Can I book a service business, or book through 3eesh.life?
 
-The Accez marketplace lists independent businesses that provide services. Customers can browse by category, search by name and find businesses on a map. They see each business's services with durations and prices, book within the business's opening hours, and can leave a rating and review afterwards. Services booked through the resident portal are delivered by these providers.
-<!-- src: WEB-065, WEB-062 -->
+The services in the Accez resident portal are the ones your property offers, and you book them under Services during your stay. Independent service businesses take bookings separately on 3eesh.life, the booking platform and marketplace for service businesses at https://3eesh.life, where customers browse by category, search by name or use a map, and book inside each business's opening hours. 3eesh.life is separate from the Accez resident portal.
+<!-- src: RES-061, website FAQ, decisions D-29 -->
 
 ## How do I report a maintenance problem?
 
