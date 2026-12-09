@@ -83,10 +83,14 @@
   // On the website's 3eesh.life pages the welcome and starter buttons are about 3eesh.life. The host page says which product a page is
   // about (?product=3eesh in the address, then { type: 'accez-page', product } on every page change); the assistant stays the same.
   const SITE = {
-    accez: { en: { greeting: STR.en.greeting, chips: STR.en.chips }, ar: { greeting: STR.ar.greeting, chips: STR.ar.chips } },
+    accez: {
+      en: { title: STR.en.title, dialog: STR.en.dialog, typing: STR.en.typing, greeting: STR.en.greeting, chips: STR.en.chips },
+      ar: { title: STR.ar.title, dialog: STR.ar.dialog, typing: STR.ar.typing, greeting: STR.ar.greeting, chips: STR.ar.chips },
+    },
     '3eesh': {
       en: {
-        greeting: "Welcome! I'm Accez Assistant. Ask me anything about 3eesh.life: taking bookings, plans and prices, or how to get started.",
+        title: '3eesh.life Assistant', dialog: '3eesh.life Assistant chat', typing: '3eesh.life Assistant is typing',
+        greeting: "Welcome! I'm 3eesh.life Assistant. Ask me anything about 3eesh.life: taking bookings, plans and prices, or how to get started.",
         chips: [
           ['How 3eesh.life works', 'How does 3eesh.life work for my business?'],
           ['3eesh.life plans', 'What are the 3eesh.life plans and prices?'],
@@ -95,7 +99,8 @@
         ],
       },
       ar: {
-        greeting: 'مرحبًا بك! أنا مساعد أكسيز. اسألني عن منصة 3eesh.life: استقبال الحجوزات، والخطط والأسعار، وكيفية البدء.',
+        title: 'مساعد 3eesh.life', dialog: 'محادثة مساعد 3eesh.life', typing: 'مساعد 3eesh.life يكتب الآن',
+        greeting: 'مرحبًا بك! أنا مساعد 3eesh.life. اسألني عن منصة 3eesh.life: استقبال الحجوزات، والخطط والأسعار، وكيفية البدء.',
         chips: [
           ['كيف تعمل 3eesh.life', 'كيف تعمل منصة 3eesh.life لنشاطي؟'],
           ['خطط 3eesh.life', 'ما هي خطط 3eesh.life وأسعارها؟'],
@@ -112,6 +117,13 @@
     if (SUPPORT || !SITE[next] || next === product) return
     product = next
     for (const l of ['en', 'ar']) Object.assign(STR[l], SITE[next][l])
+    // The header carries the product's own name and mark.
+    const avatar = document.querySelector('.avatar')
+    avatar.classList.toggle('avatar-3eesh', next === '3eesh')
+    avatar.querySelector('img').src = next === '3eesh' ? '/logo-3eesh.svg' : '/logo.png'
+    document.querySelector('.who strong').textContent = t().title
+    panel.setAttribute('aria-label', t().dialog)
+    document.title = t().title
     // Only before the visitor has said anything: an ongoing conversation is never rewritten.
     if (!talked) {
       if (greetEl) greetEl.innerHTML = format(t().greeting)
@@ -249,7 +261,7 @@
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ sessionId: sid, message: text, ...(SUPPORT ? { mode: 'support' } : {}) }),
+        body: JSON.stringify({ sessionId: sid, message: text, ...(SUPPORT ? { mode: 'support' } : { product }) }),
       })
       const data = await res.json().catch(() => ({}))
       typing(false)

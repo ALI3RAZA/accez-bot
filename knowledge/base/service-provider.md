@@ -63,20 +63,20 @@ A business appears on the public 3eesh.life marketplace after its profile has be
 <!-- src: SP-017, WEB-070 -->
 
 ## What plans does 3eesh.life have?
-3eesh.life has two plans: Free and Growth. Free costs SAR 0 and Growth costs SAR 185 per month. There are no other 3eesh.life plans. 3eesh.life plans are separate from Accez property management plans. You choose your plan during business setup in the 3eesh.life partner portal, and both plans are shown on the 3eesh.life pricing page at https://www.accez.cloud/pricing/3eesh-life/.
+3eesh.life has two plans: Free and Growth. Free costs SAR 0 and has a 5% fee on a new client's first marketplace booking. Growth costs SAR 185 per month and has a 3.5% fee on a new client's first marketplace booking. Direct bookings have no fee on either plan. There are no other 3eesh.life plans. 3eesh.life plans are separate from Accez property management plans. You choose your plan during business setup in the 3eesh.life partner portal, and both plans are shown on the 3eesh.life pricing page at https://www.accez.cloud/pricing/3eesh-life/.
 <!-- src: website pricing page, decisions D-29 -->
 
 ## What is included in the 3eesh.life Free plan?
-The Free plan costs SAR 0, with no monthly subscription. It includes a public listing on the 3eesh.life marketplace, online booking and calendar, and ratings and reviews. Direct bookings have no fee. A platform fee applies only to a new client's first booking through the 3eesh.life marketplace. Card processing through Stripe or Tap is charged separately.
-<!-- src: website pricing page, decisions D-29 -->
+The Free plan, for getting listed and starting to take bookings, costs SAR 0, with no monthly subscription. It has a 5% fee on a new client's first marketplace booking. It includes a public listing on the 3eesh.life marketplace, online booking and calendar, and ratings and reviews. Direct bookings have no fee. Card processing through Stripe or Tap is charged separately.
+<!-- src: website pricing page, decisions D-29, D-30 -->
 
 ## What is included in the 3eesh.life Growth plan?
-The Growth plan costs SAR 185 per month and is the recommended plan for growing teams. It includes everything in Free, plus unlimited staff and services, promo codes, priority listing in the marketplace and basic analytics. Direct bookings have no fee. A platform fee applies only to a new client's first booking through the 3eesh.life marketplace. Card processing through Stripe or Tap is charged separately.
-<!-- src: website pricing page, decisions D-29 -->
+The Growth plan costs SAR 185 per month and is the recommended plan, for growing teams. It has a 3.5% fee on a new client's first marketplace booking. It includes everything in Free, plus unlimited staff and services, promo codes, priority listing in the marketplace and basic analytics. Direct bookings have no fee. Card processing through Stripe or Tap is charged separately.
+<!-- src: website pricing page, decisions D-29, D-30 -->
 
 ## When is the 3eesh.life marketplace fee charged?
-The 3eesh.life platform fee is charged only once per new client: on the first booking that client makes through the 3eesh.life marketplace. Direct bookings have no fee, and later bookings from the same client have no fee. The fee for each plan is shown on the 3eesh.life pricing page at https://www.accez.cloud/pricing/3eesh-life/. Card processing through Stripe or Tap is charged separately.
-<!-- src: website pricing page, decisions D-18, D-29 -->
+The 3eesh.life platform fee is charged only once per new client: on the first booking that client makes through the 3eesh.life marketplace. It is 5% on the Free plan and 3.5% on the Growth plan. Direct bookings have no fee, and later bookings from the same client have no fee. Card processing through Stripe or Tap is charged separately. The plans are on the 3eesh.life pricing page at https://www.accez.cloud/pricing/3eesh-life/.
+<!-- src: website pricing page, decisions D-29, D-30 -->
 
 ## How do I start on the Free plan, and how do I pay for Growth?
 Choosing the Free plan in the 3eesh.life partner portal activates it straight away, with no card needed. A paid plan is bought through Stripe Checkout, which is hosted by Stripe. After you pay, your plan is activated. If it does not show as active, please contact the team through the Support page.

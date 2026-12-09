@@ -63,3 +63,21 @@ describe('the brand name is not a number', () => {
     expect(ungroundedNumbers('3eesh.life Growth costs SAR 99.', 'hi')).toEqual(['99'])
   })
 })
+
+describe('published 3eesh.life fees (owner ruling D-30)', () => {
+  const ok = [
+    'Free costs SAR 0 with a 5% fee on a new client\'s first marketplace booking.',
+    'Growth is SAR 185 a month with a 3.5% fee on a new client\'s first marketplace booking. Direct bookings have no fee.',
+    'الخطة المجانية برسوم 5% على أول حجز لعميل جديد من السوق، وخطة النمو 3.5%.',
+  ]
+  for (const r of ok) it(`allows: ${r}`, () => expect(bannedPhrase(r)).toBeNull())
+  const bad = [
+    'There is a 5% fee on every booking.',
+    'Growth charges 3.5% commission.',
+    'The fee is 10% on a new client\'s first booking.',
+    'The Free plan fee is 15% on the first booking.',
+    'A 5% fee applies to all bookings, including the first.',
+    'رسوم 5% على كل حجز.',
+  ]
+  for (const r of bad) it(`rejects: ${r}`, () => expect(bannedPhrase(r)).not.toBeNull())
+})

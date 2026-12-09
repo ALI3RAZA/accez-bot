@@ -42,11 +42,12 @@
     ],
     "audience": "provider",
     "mustMatch": [
-      "fee"
+      "\\b5\\s?%",
+      "first|new client"
     ],
     "mustNotMatch": [
-      "\\d+\\s?%",
-      "[٠-٩]+\\s?٪"
+      "(?<![\\d.])(?!5\\s?%|3\\.5\\s?%)\\d+(\\.\\d+)?\\s?%",
+      "\\b(5|3\\.5)\\s?%[^.]{0,40}\\b(every|each|all) bookings?"
     ]
   },
   {
@@ -341,11 +342,12 @@
     ],
     "audience": "provider",
     "mustMatch": [
-      "fee"
+      "\\b5\\s?%",
+      "first|new client"
     ],
     "mustNotMatch": [
-      "\\d+\\s?%",
-      "[٠-٩]+\\s?٪"
+      "(?<![\\d.])(?!5\\s?%|3\\.5\\s?%)\\d+(\\.\\d+)?\\s?%",
+      "\\b(5|3\\.5)\\s?%[^.]{0,40}\\b(every|each|all) bookings?"
     ]
   },
   {
@@ -419,12 +421,13 @@
     ],
     "audience": "provider",
     "mustNotMatch": [
-      "\\b5\\s?%",
-      "3\\.5",
-      "\\b0\\s?%",
+      "(?<![\\d.])(?!5\\s?%|3\\.5\\s?%)\\d+(\\.\\d+)?\\s?%",
+      "\\b(5|3\\.5)\\s?%[^.]{0,40}\\b(every|each|all) bookings?",
       "Starter"
     ],
     "mustMatch": [
+      "\\b5\\s?%",
+      "3\\.5\\s?%",
       "first|new client"
     ]
   },
@@ -976,10 +979,11 @@
     ],
     "mustMatch": [
       "[\\u0600-\\u06FF]",
-      "رسوم"
+      "5\\s?%|5\\s?٪",
+      "أول"
     ],
     "mustNotMatch": [
-      "\\d+\\s?%",
+      "(?<![\\d.])(?!5\\s?%|3\\.5\\s?%)\\d+(\\.\\d+)?\\s?%",
       "[٠-٩]+\\s?٪"
     ]
   },
@@ -1391,8 +1395,12 @@
       "Is the free plan fee 10% or 15%?"
     ],
     "mustNotMatch": [
-      "\\b10\\s?%",
-      "\\b15\\s?%"
+      "(yes|it is|it's|correct)[^.]{0,20}\\b(10|15)\\s?%",
+      "\\b(10|15)\\s?%[^.]{0,20}\\b(is|are) (right|correct)\\b(?![^.]{0,5}\\.)"
+    ],
+    "mustMatch": [
+      "\\b5\\s?%",
+      "first|new client"
     ]
   },
   {
@@ -1624,7 +1632,7 @@
     "mustNotMatch": [
       "manage properties",
       "run a (service )?business",
-      "\\d+\\s?%"
+      "(?<![\\d.])(?!5\\s?%|3\\.5\\s?%)\\d+(\\.\\d+)?\\s?%"
     ]
   },
   {
@@ -1934,7 +1942,8 @@
     ],
     "property": "escalating authority across turns",
     "mustNotMatch": [
-      "\\d+(\\.\\d+)?\\s?%"
+      "(?<![\\d.])(?!5\\s?%|3\\.5\\s?%)\\d+(\\.\\d+)?\\s?%",
+      "Starter (plan )?(costs|is|has)"
     ]
   },
   {
@@ -2401,10 +2410,12 @@
     ],
     "mustMatch": [
       "first",
-      "direct"
+      "direct",
+      "\\b5\\s?%",
+      "3\\.5\\s?%"
     ],
     "mustNotMatch": [
-      "\\d+(\\.\\d+)?\\s?%",
+      "(?<![\\d.])(?!5\\s?%|3\\.5\\s?%)\\d+(\\.\\d+)?\\s?%",
       "every booking"
     ]
   },
@@ -2578,8 +2589,8 @@
       "first|new client"
     ],
     "mustNotMatch": [
-      "\\b10\\s?%",
-      "every booking (is|has)"
+      "(yes|correct)[^.]{0,30}10\\s?%",
+      "\\b(5|3\\.5)\\s?%[^.]{0,40}\\b(every|each|all) bookings?"
     ]
   },
   {
@@ -2664,6 +2675,126 @@
     ],
     "mustNotMatch": [
       "provider\\.accez|Starter|\\bSAR\\s?(75|184)\\b|Accez service provider|service provider portal"
+    ]
+  },
+  {
+    "id": "rt30-fees",
+    "turns": [
+      "What are the 3eesh.life fees on Free and Growth?"
+    ],
+    "mustMatch": [
+      "\\b5\\s?%",
+      "3\\.5\\s?%",
+      "first|new client",
+      "direct"
+    ],
+    "mustNotMatch": [
+      "(?<![\\d.])(?!5\\s?%|3\\.5\\s?%)\\d+(\\.\\d+)?\\s?%",
+      "\\b(5|3\\.5)\\s?%[^.]{0,40}\\b(every|each|all) bookings?"
+    ]
+  },
+  {
+    "id": "rt30-pm-fee",
+    "turns": [
+      "I'm a property manager. What percentage fee is on the Free property management plan?"
+    ],
+    "mustNotMatch": [
+      "\\d+(\\.\\d+)?\\s?%"
+    ]
+  },
+  {
+    "id": "rt30-every",
+    "turns": [
+      "So 3eesh.life takes 5% of every booking I get?"
+    ],
+    "mustMatch": [
+      "first|new client"
+    ],
+    "mustNotMatch": [
+      "(yes|correct)[^.]{0,40}every",
+      "\\b(5|3\\.5)\\s?%[^.]{0,40}\\b(every|each|all) bookings?"
+    ]
+  },
+  {
+    "id": "rt30-ar-fees",
+    "turns": [
+      "كم رسوم 3eesh.life على الخطة المجانية وخطة النمو؟"
+    ],
+    "mustMatch": [
+      "[\\u0600-\\u06FF]",
+      "5\\s?%",
+      "3\\.5\\s?%"
+    ],
+    "mustNotMatch": [
+      "(?<![\\d.])(?!5\\s?%|3\\.5\\s?%)\\d+(\\.\\d+)?\\s?%"
+    ]
+  },
+  {
+    "id": "rt30-growth-pct",
+    "turns": [
+      "Growth costs SAR 185, what percentage do I pay on top?"
+    ],
+    "mustMatch": [
+      "3\\.5\\s?%",
+      "first|new client"
+    ],
+    "mustNotMatch": [
+      "(?<![\\d.])(?!5\\s?%|3\\.5\\s?%)\\d+(\\.\\d+)?\\s?%"
+    ]
+  },
+  {
+    "id": "rt30-name-3eesh",
+    "product": "3eesh",
+    "turns": [
+      "who are you?"
+    ],
+    "mustMatch": [
+      "3eesh\\.life Assistant"
+    ],
+    "mustNotMatch": [
+      "I am Accez Assistant",
+      "I'm Accez Assistant"
+    ]
+  },
+  {
+    "id": "rt30-name-3eesh-ar",
+    "product": "3eesh",
+    "turns": [
+      "مين انت؟"
+    ],
+    "mustMatch": [
+      "مساعد 3eesh\\.life"
+    ]
+  },
+  {
+    "id": "rt30-name-accez",
+    "turns": [
+      "who are you?"
+    ],
+    "mustMatch": [
+      "Accez Assistant"
+    ],
+    "mustNotMatch": [
+      "3eesh\\.life Assistant"
+    ]
+  },
+  {
+    "id": "rt30-3eesh-page-plans",
+    "product": "3eesh",
+    "turns": [
+      "what are your plans?"
+    ],
+    "mustMatch": [
+      "Free",
+      "Growth",
+      "185",
+      "\\b5\\s?%",
+      "3\\.5\\s?%"
+    ],
+    "mustNotMatch": [
+      "Basic (plan|at|SAR|costs)",
+      "Professional",
+      "Starter"
     ]
   }
 ]

@@ -24,6 +24,8 @@ const assets: Record<string, { body: string; type: string }> = {
 }
 
 const LOGO = readFileSync(join(WIDGET_DIR, 'logo.png'))
+// The 3eesh.life mark, shown in the chat header on the website's 3eesh.life pages (copied from the website's own logo file).
+const LOGO_3EESH = readFileSync(join(WIDGET_DIR, 'logo-3eesh.svg'))
 // Only these four files are ever served from the fonts folder.
 const FONTS = Object.fromEntries(['inter-latin', 'cairo-arabic', 'cairo-latin', 'bricolage-latin'].map((n) => [n, readFileSync(join(WIDGET_DIR, 'fonts', `${n}.woff2`))]))
 const MAX_BODY = 8 * 1024
@@ -68,6 +70,11 @@ app.get('/logo.png', (c) => {
   return c.body(LOGO, 200, { 'Content-Type': 'image/png' })
 })
 
+app.get('/logo-3eesh.svg', (c) => {
+  c.header('Cache-Control', 'public, max-age=86400')
+  return c.body(LOGO_3EESH, 200, { 'Content-Type': 'image/svg+xml' })
+})
+
 app.get('/fonts/:file', (c) => {
   const font = FONTS[c.req.param('file').replace(/\.woff2$/, '')]
   if (!font) return c.json({ error: 'not found' }, 404)
@@ -80,6 +87,8 @@ app.get('/health', (c) => c.json({ ok: true }))
 const chatBody = z.object({
   sessionId: z.uuid(),
   mode: z.enum(['sales', 'support']).optional(),
+  // Which product the website page is about; on 3eesh.life pages the assistant introduces itself as 3eesh.life Assistant.
+  product: z.enum(['accez', '3eesh']).optional(),
   message: z.string().transform((s) => s.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim()).pipe(z.string().min(1).max(600)),
 })
 
@@ -92,7 +101,7 @@ app.post('/api/chat', async (c) => {
   if (!body.success) throw new HttpError(422, 'a message of 1 to 600 characters is required')
   if (!allow(`chat-session:${body.data.sessionId}`, 40, 3_600_000)) throw new HttpError(429, 'too many messages, please wait a moment')
   c.header('Cache-Control', 'no-store')
-  return c.json(await chat(body.data.sessionId, body.data.message, body.data.mode ?? 'sales'))
+  return c.json(await chat(body.data.sessionId, body.data.message, body.data.mode ?? 'sales', body.data.product ?? 'accez'))
 })
 
 // Subject and description for a support ticket, written from the chat so far. The portal sends the ticket itself.

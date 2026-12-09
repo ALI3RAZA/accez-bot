@@ -81,11 +81,15 @@ function problem(reply: string, grounding: string, boundary: string): string | n
 
 export type ChatMode = 'sales' | 'support'
 
-export async function chat(sessionId: string, message: string, mode: ChatMode = 'sales'): Promise<ChatResult> {
+export type Product = 'accez' | '3eesh'
+
+export async function chat(sessionId: string, message: string, mode: ChatMode = 'sales', product: Product = 'accez'): Promise<ChatResult> {
   const support = mode === 'support'
   const started = Date.now()
   const history = getHistory(sessionId, 8)
-  const current = getSessionAudience(sessionId) as Audience
+  // On a 3eesh.life page a visitor who has not said otherwise is a service business, so 3eesh.life facts come first.
+  const stored = getSessionAudience(sessionId) as Audience
+  const current: Audience = stored === 'general' && product === '3eesh' ? 'provider' : stored
   // Pasted code, file contents and "read this link" requests are never processed and never stored.
   const pasted = looksLikeCodeOrFile(message)
   // Everything below uses the cleaned text: secrets and card numbers removed, tag characters and the control token stripped.
@@ -158,7 +162,7 @@ export async function chat(sessionId: string, message: string, mode: ChatMode = 
     const askWhichSide = audience === 'general' && (facts.some((c) => c.askSide) || (facts[0]?.audience !== 'general' && sides.size >= 2))
     const turns = alternate([
       ...history.slice(-6).map((m): Turn => ({ role: m.role === 'user' ? 'user' : 'model', text: m.content })),
-      { role: 'user', text: P.buildUserTurn({ boundary, audience, intent: cls.intent, lang, askWhichSide, support, context, message: clean }) },
+      { role: 'user', text: P.buildUserTurn({ boundary, audience, intent: cls.intent, lang, askWhichSide, support, product, context, message: clean }) },
     ])
     const grounding = [...context.map((c) => `${c.title} ${c.text}`), clean, ...history.map((m) => m.content)].join('\n')
 

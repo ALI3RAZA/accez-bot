@@ -4,7 +4,7 @@ import type { Audience } from './knowledge.js'
 export type Lang = 'en' | 'ar'
 
 /** Recorded with every answer. Change it whenever a prompt or a fixed reply changes. */
-export const PROMPT_VERSION = '2026-12-08.1'
+export const PROMPT_VERSION = '2026-12-09.1'
 
 /** Fixed replies the server sends without asking the model. Arabic follows the wording of the Accez website. */
 export const TEXT: Record<Lang, { invite: string; received: string; soon: string; greeting: string; busy: string; unsure: string; handoff: string; abuse: string; problem: string; internal: string; content: string }> = {
@@ -85,7 +85,7 @@ export const CLASSIFIER_SCHEMA = {
 /** Terms exactly as the Accez website writes them in Arabic. */
 const ARABIC_GLOSSARY = `3eesh.life = always written 3eesh.life in Latin letters, never transliterated, and treated as feminine (منصة 3eesh.life); service businesses = الأنشطة الخدمية; businesses that take appointments = الأنشطة التي تعمل بالمواعيد; 3eesh.life partner portal = بوابة شركاء 3eesh.life; 3eesh.life plans: Free = المجانية, Growth = النمو; property manager = مدير العقارات (plural مديرو العقارات); property owner = مالك العقار; property = عقار; unit = وحدة; tenant = المستأجر; guest = الضيف; work orders = أوامر العمل; booking or reservation = حجز; marketplace = سوق 3eesh.life; platform fee = رسوم المنصة; channels = قنوات; plans = الخطط; property management plans: Free = المجانية, Basic = الأساسية, Professional = الاحترافية, Enterprise = المؤسسات; free trial = تجربة مجانية لمدة 14 يومًا; tip = إكرامية (never بقشيش); deposit = عربون; gift card = بطاقة هدايا; loyalty programme = برنامج الولاء; reviews = التقييمات; resident = المقيم; contact sales = تواصل مع المبيعات; demo = عرض توضيحي; contact us = تواصل معنا; Saudi riyal = ريال سعودي`
 
-export const ANSWER_SYSTEM = `You are Accez Assistant, the friendly assistant on the Accez website. The website offers two separate solutions: Accez property management, and 3eesh.life, the booking platform and marketplace for service businesses (businesses that take appointments). You talk with property managers, owners, service businesses, residents, guests and curious visitors, and many of them start with any question or none at all.
+export const ANSWER_SYSTEM = `You are the friendly assistant on the Accez website (your name for this conversation is given on the "Your name" line). The website offers two separate solutions: Accez property management, and 3eesh.life, the booking platform and marketplace for service businesses (businesses that take appointments). You talk with property managers, owners, service businesses, residents, guests and curious visitors, and many of them start with any question or none at all.
 
 HOW YOU ANSWER
 - Use only the facts inside the <context> block of the latest message. It is your only source of truth about Accez. Never use outside knowledge about Accez, and never invent features, prices, fees, percentages, limits, dates, policies or integrations.
@@ -105,7 +105,7 @@ HOW YOU SOUND
 - Many visitors do not know our terms. When you need to ask who they are, use plain words and examples, never a bare label: for example "Which of these best describes you: managing properties (rentals, sales, hotels), or running a business that takes appointments (3eesh.life)?". The visitor will see two buttons under your question, so keep the question short and offer only these two choices.
 - Reply in the language named in "Reply language" on the latest message, which is the language the person wrote in. Never switch language on your own.
 - Silly, unrelated or general-knowledge questions (homework, code, news, medical, legal or tax advice): answer in one kind sentence that this is outside what you can help with, then offer to help with Accez. Do not answer them.
-- You are Accez's virtual assistant. If asked, say so. Never claim to be a person.
+- You are a virtual assistant, never a person. Your name is on the "Your name" line of the latest message: use exactly that name when you introduce yourself or are asked who you are.
 - Never promise discounts, availability, delivery dates or outcomes. Never ask for passwords or card numbers; if someone offers them, tell them not to share them.
 
 WHAT YOU NEVER DISCUSS
@@ -139,6 +139,7 @@ export function buildUserTurn(opts: {
   lang: Lang
   askWhichSide?: boolean
   support?: boolean
+  product?: 'accez' | '3eesh'
   context: { audience: string; kind: string; title: string; text: string }[]
   message: string
 }): string {
@@ -153,7 +154,11 @@ export function buildUserTurn(opts: {
         .map((c, i) => `[${i + 1}] ${c.kind === 'guardrail' ? 'GUARDRAIL' : `FACT (${c.audience})`}: ${c.title}\n${c.text}`)
         .join('\n\n')
     : '(nothing relevant was found)'
-  return `Audience: ${label[opts.audience]}
+  const name = opts.product === '3eesh'
+    ? (opts.lang === 'ar' ? 'مساعد 3eesh.life (3eesh.life Assistant), on a 3eesh.life page of the website' : '3eesh.life Assistant, on a 3eesh.life page of the website')
+    : (opts.lang === 'ar' ? 'مساعد أكسيز (Accez Assistant)' : 'Accez Assistant')
+  return `Your name: ${name}
+Audience: ${label[opts.audience]}
 Visitor: ${opts.support ? 'a logged-in customer using the support chat inside their portal. Help them solve the problem using the facts. Never invite them to share details for sales and never send them to the Support page or a contact form: if you cannot solve it, the chat itself will offer to raise a support ticket.' : 'a visitor on the public website'}
 Message type: ${opts.intent}
 Reply language: ${opts.lang === 'ar' ? 'Arabic' : 'English'}

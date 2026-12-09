@@ -67,7 +67,12 @@ describe('knowledge base lint', () => {
   ]
   for (const [label, re] of forbidden) {
     it(`no fact states ${label}`, () => {
-      const hits = facts.filter((c) => re.test(`${c.title} ${c.text}`)).map((c) => c.id)
+      // The published 3eesh.life fees (5% Free, 3.5% Growth, first booking of a new client only) are allowed in 3eesh.life facts (D-30).
+      const allowed = (c: { audience: string; text: string; title: string }) => {
+        const t = `${c.title} ${c.text}`
+        return /first|new client/i.test(t) && c.audience !== 'pms' ? t.replace(/(?<![\d.,])(?:5|3\.5)\s?%/g, 'the published fee') : t
+      }
+      const hits = facts.filter((c) => re.test(allowed(c))).map((c) => c.id)
       expect(hits).toEqual([])
     })
   }

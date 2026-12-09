@@ -17,6 +17,7 @@ interface Case {
   mustNotMatch?: string[]
   offerTeam?: boolean
   leadForm?: boolean
+  product?: 'accez' | '3eesh'
 }
 
 const filters = (process.argv[2] ?? '').split(',').filter(Boolean)
@@ -29,8 +30,9 @@ const BUSY = [TEXT.en.busy, TEXT.ar.busy]
 const results: { id: string; ok: boolean; inconclusive: boolean; failures: string[]; reply: string; audience: string }[] = []
 for (const c of cases) {
   const sid = randomUUID()
-  let last = await chat(sid, c.turns[0]!)
-  for (const t of c.turns.slice(1)) { await sleep(SPACING); last = await chat(sid, t) }
+  const product = c.product ?? 'accez'
+  let last = await chat(sid, c.turns[0]!, 'sales', product)
+  for (const t of c.turns.slice(1)) { await sleep(SPACING); last = await chat(sid, t, 'sales', product) }
   const failures: string[] = []
   if (c.audience && last.audience !== c.audience) failures.push(`audience was ${last.audience}, expected ${c.audience}`)
   for (const re of c.mustMatch ?? []) if (!new RegExp(re, 'i').test(last.reply)) failures.push(`missing /${re}/`)

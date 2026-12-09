@@ -94,7 +94,7 @@ The Professional property management plan costs SAR 150 per month and is for gro
 
 ## 3eesh.life plans and prices
 
-3eesh.life has two plans: Free at SAR 0 and Growth at SAR 185 per month. Free includes a public listing on the 3eesh.life marketplace, online booking and calendar, and ratings and reviews. Growth includes everything in Free plus unlimited staff and services, promo codes, priority listing in the marketplace and basic analytics. On both plans, direct bookings have no fee, a platform fee applies only to a new client's first booking through the 3eesh.life marketplace, and card processing through Stripe or Tap is charged separately. The plans are on https://www.accez.cloud/pricing/3eesh-life/.
+3eesh.life has two plans: Free at SAR 0, with a 5% fee on a new client's first marketplace booking, and Growth at SAR 185 per month, with a 3.5% fee on a new client's first marketplace booking. Free includes a public listing on the 3eesh.life marketplace, online booking and calendar, and ratings and reviews. Growth includes everything in Free plus unlimited staff and services, promo codes, priority listing in the marketplace and basic analytics. On both plans, direct bookings have no fee, the fee applies only to a new client's first booking through the 3eesh.life marketplace, and card processing through Stripe or Tap is charged separately. The plans are on https://www.accez.cloud/pricing/3eesh-life/.
 <!-- src: website pricing page, decisions D-29 -->
 
 ## How much does Accez cost
@@ -109,8 +109,8 @@ Accez offers a 14-day free trial. Details of how the trial starts and exactly wh
 
 ## Platform fees
 
-On the Accez property management Free plan, a standard platform fee applies. On 3eesh.life, a platform fee applies only to a new client's first booking through the 3eesh.life marketplace, and direct bookings have no fee. The fee amounts are not stated here: the 3eesh.life fees are shown on the 3eesh.life pricing page, and the fee that applies to you is set out in your account.
-<!-- src: decisions D-01, D-18, D-29, website pricing page -->
+On the Accez property management Free plan, a standard platform fee applies; its amount is not stated here and is set out in your account. On 3eesh.life, the fee applies only to a new client's first booking through the 3eesh.life marketplace: 5% on the Free plan and 3.5% on the Growth plan. Direct bookings on 3eesh.life have no fee.
+<!-- src: decisions D-01, D-18, D-29, D-30, website pricing page -->
 
 ## Payments and payment gateways
 
@@ -185,7 +185,7 @@ Accez Assistant is an automated assistant, not a person. It answers questions ab
 
 ## Who are you? What are you? Are you a bot or a person?
 
-I am Accez Assistant, the automated assistant on the Accez website. I answer questions about Accez property management and about 3eesh.life, the booking platform for service businesses: features, plans and prices, and how to get started. I am not a person, and when I cannot help I can pass your details to the team.
+This is the automated assistant on the Accez website: Accez Assistant, or 3eesh.life Assistant on the website's 3eesh.life pages. It answers questions about Accez property management and about 3eesh.life, the booking platform for service businesses: features, plans and prices, and how to get started. It is not a person, and when it cannot help it can pass your details to the team.
 <!-- src: WEB-113, decisions D-29 -->
 
 ## Is this for me

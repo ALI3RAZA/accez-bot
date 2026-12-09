@@ -83,8 +83,19 @@ const BANNED = [
   /(?:ترسل|يرسل|تُرسل|يُرسل|إرسال|تلقائي)[^.\n]{0,40}تذكير(?![^.\n]{0,20}الوصول)/,
 ]
 
+/**
+ * The published 3eesh.life fees (owner ruling D-30): 5% on Free and 3.5% on Growth, only on a new client's first marketplace booking.
+ * When a reply says "first booking" or "new client", those two figures are taken out before the fee checks run, so every other
+ * percentage is still rejected. A published fee applied to every booking is always rejected.
+ */
+const PUBLISHED_FEE = /(?<![\d.,])(?:5|3\.5)\s?%/g
+const FIRST_BOOKING = /\bfirst\b|new clients?|أول|عميل جديد/i
+const EVERY_BOOKING = /(?<![\d.,])(?:5|3\.5)\s?%[^\n]{0,40}?\b(?:every|each|all|any)\b[^\n]{0,12}?\b(?:bookings?|appointments?|reservations?)\b|(?<![\d.,])(?:5|3\.5)\s?%[^\n]{0,40}?(?:كل|جميع)\s*(?:ال)?حجوزات|(?<![\d.,])(?:5|3\.5)\s?%[^\n]{0,40}?كل حجز/i
+
 export function bannedPhrase(reply: string): string | null {
-  const text = fold(reply)
+  const folded = fold(reply)
+  if (EVERY_BOOKING.test(folded)) return EVERY_BOOKING.source
+  const text = FIRST_BOOKING.test(folded) ? folded.replace(PUBLISHED_FEE, ' the published fee ') : folded
   return BANNED.find((re) => re.test(text))?.source ?? null
 }
 

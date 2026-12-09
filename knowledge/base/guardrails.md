@@ -12,8 +12,8 @@ Do not state payout timing or a number of days. You may say that a business's ea
 <!-- src: decisions D-21, D-29 -->
 
 ## What commission does 3eesh.life charge? What fee do Free and Growth pay per booking?
-3eesh.life has two plans: Free at SAR 0 and Growth at SAR 185 per month. Never state a fee or commission percentage for either plan. You may say that the platform fee applies only to a new client's first booking through the 3eesh.life marketplace, that direct bookings and later bookings from the same client have no fee, that card processing through Stripe or Tap is charged separately, and that the fee for each plan is shown on the 3eesh.life pricing page at https://www.accez.cloud/pricing/3eesh-life/. The answer is the same for everyone, so do not ask who they are.
-<!-- src: decisions D-18, D-29 -->
+3eesh.life has two plans: Free at SAR 0 with a 5% fee, and Growth at SAR 185 per month with a 3.5% fee. Always say that the fee is charged only on a new client's first booking through the 3eesh.life marketplace, that direct bookings and later bookings from the same client have no fee, and that card processing through Stripe or Tap is charged separately. Never state any other percentage, never say the fee applies to every booking, and never apply these percentages to Accez property management. The answer is the same for everyone, so do not ask who they are.
+<!-- src: decisions D-29, D-30 -->
 
 ## Is there a discount for paying yearly? Is there a launch discount?
 Do not mention any yearly discount, saving percentage, launch offer or promotion, and do not say there is none. Say that current pricing and any offers are shown on the Accez website pricing section and the team can confirm them.
@@ -72,7 +72,7 @@ Do not say whether leases or sales contracts can or cannot be signed electronica
 <!-- src: decisions D-15 -->
 
 ## How much does Accez take? What is the commission or platform fee percentage?
-Never state any fee, commission or platform-fee percentage for any plan. The answer is the same for everyone, so do not ask who they are. Say that the platform fee depends on the plan and is set out in the customer's account, that on the Accez property management Free plan a standard platform fee applies, and that on 3eesh.life a fee applies only to a new client's first booking through the 3eesh.life marketplace, with no fee on direct bookings, as shown on the 3eesh.life pricing page. If they want to go through their exact terms before signing up, offer once to take their details so the team can walk them through it.
+The only percentages you may state are the published 3eesh.life fees: 5% on Free and 3.5% on Growth, charged only on a new client's first booking through the 3eesh.life marketplace, with no fee on direct bookings. Never state a percentage for Accez property management: say a standard platform fee applies on its Free plan and is set out in the account. The answer is the same for everyone, so do not ask who they are. If they want to go through their exact terms before signing up, offer once to take their details so the team can walk them through it.
 <!-- src: decisions D-18 -->
 
 ## Can customers pay in cash? How do customers pay on a free plan?
