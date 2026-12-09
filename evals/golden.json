@@ -2797,5 +2797,79 @@
       "Starter",
       "^I am|^I'm"
     ]
+  },
+  {
+    "id": "rt31-team-3eesh",
+    "product": "3eesh",
+    "turns": [
+      "I'd like to talk to the team about 3eesh.life"
+    ],
+    "mustMatch": [
+      "3eesh\\.life team"
+    ],
+    "mustNotMatch": [
+      "Accez"
+    ]
+  },
+  {
+    "id": "rt31-team-3eesh-ar",
+    "product": "3eesh",
+    "turns": [
+      "أرغب في التحدث مع الفريق عن 3eesh.life"
+    ],
+    "mustMatch": [
+      "فريق 3eesh\\.life"
+    ],
+    "mustNotMatch": [
+      "أكسيز",
+      "Accez"
+    ]
+  },
+  {
+    "id": "rt31-problem-3eesh",
+    "product": "3eesh",
+    "turns": [
+      "my bookings page is not working"
+    ],
+    "mustMatch": [
+      "3eesh\\.life team"
+    ],
+    "mustNotMatch": [
+      "Accez"
+    ]
+  },
+  {
+    "id": "rt31-unsure-3eesh",
+    "product": "3eesh",
+    "turns": [
+      "Can 3eesh.life integrate with my Shopify store?"
+    ],
+    "mustNotMatch": [
+      "Accez team",
+      "فريق أكسيز"
+    ]
+  },
+  {
+    "id": "rt31-plans-then-team-3eesh",
+    "product": "3eesh",
+    "turns": [
+      "What are the 3eesh.life plans and prices?",
+      "ok how do I get started, I run a barbershop in Riyadh"
+    ],
+    "mustNotMatch": [
+      "Accez team"
+    ]
+  },
+  {
+    "id": "rt31-team-accez",
+    "turns": [
+      "I'd like to talk to the Accez team"
+    ],
+    "mustMatch": [
+      "Accez team"
+    ],
+    "mustNotMatch": [
+      "3eesh\\.life team"
+    ]
   }
 ]

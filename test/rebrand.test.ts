@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { bannedPhrase, endsWithRoleQuestion, ungroundedNumbers } from '../src/guard.js'
+import { TEXT, everyVariant, teamFor3eesh, textFor } from '../src/prompts.js'
 
 // Owner ruling D-29 (8 December 2026): the service provider solution is now 3eesh.life.
 describe('3eesh.life rebrand: replies that must be rejected', () => {
@@ -80,4 +81,27 @@ describe('published 3eesh.life fees (owner ruling D-30)', () => {
     'رسوم 5% على كل حجز.',
   ]
   for (const r of bad) it(`rejects: ${r}`, () => expect(bannedPhrase(r)).not.toBeNull())
+})
+
+describe('3eesh.life pages speak for 3eesh.life', () => {
+  it('every fixed reply on a 3eesh.life page names the 3eesh.life team, never Accez', () => {
+    for (const lang of ['en', 'ar'] as const) {
+      const all = Object.values(textFor(lang, '3eesh')).join('\n')
+      expect(all).not.toMatch(/Accez|أكسيز/)
+      expect(textFor(lang, '3eesh').handoff).toContain('3eesh.life')
+    }
+    expect(textFor('en', '3eesh').handoff).toBe('Happy to connect you with the 3eesh.life team. Share a few details below and someone will follow up with you.')
+  })
+  it('other pages keep the Accez wording', () => {
+    expect(textFor('en').handoff).toContain('Accez team')
+    expect(textFor('en', 'accez')).toEqual(TEXT.en)
+  })
+  it('a model reply that says "the Accez team" is corrected on a 3eesh.life page', () => {
+    expect(teamFor3eesh('The Accez team will help. Ask the Accez team, or Accez Cloud team.')).toBe('The 3eesh.life team will help. Ask the 3eesh.life team, or 3eesh.life team.')
+    expect(teamFor3eesh('سيتواصل معك فريق أكسيز قريبًا')).toBe('سيتواصل معك فريق 3eesh.life قريبًا')
+    expect(teamFor3eesh('Accez property management is a separate solution.')).toBe('Accez property management is a separate solution.')
+  })
+  it('lead offers are recognised in both wordings', () => {
+    expect(everyVariant('handoff')).toEqual(expect.arrayContaining([TEXT.en.handoff, textFor('en', '3eesh').handoff, textFor('ar', '3eesh').handoff]))
+  })
 })

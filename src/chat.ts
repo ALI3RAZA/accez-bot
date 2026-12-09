@@ -99,7 +99,9 @@ export async function chat(sessionId: string, message: string, mode: ChatMode = 
   let lang: Lang = /[\u0600-\u06FF]/.test(message) ? 'ar' : 'en'
   // A visitor who already left their details is never sent back to the form.
   const submitted = !support && hasLead(sessionId)
-  const ackTexts = () => [P.TEXT.en.received, P.TEXT.ar.received, P.TEXT.en.soon, P.TEXT.ar.soon]
+  // Fixed replies follow the page: on a 3eesh.life page they name the 3eesh.life team.
+  const TX = () => P.textFor(lang, product)
+  const ackTexts = () => [...P.everyVariant('received'), ...P.everyVariant('soon')]
   const done = (
     reply: string, audience: Audience, actions: ChatResult['actions'],
     meta: MessageMeta = {},
@@ -108,7 +110,7 @@ export async function chat(sessionId: string, message: string, mode: ChatMode = 
     if (submitted) actions = { ...actions, leadForm: false, offerTeam: false }
     if (support) {
       // Logged-in customers are never sent to a sales form: every hand-off becomes an offer to raise a support ticket.
-      const T = P.TEXT[lang], S = P.SUPPORT_TEXT[lang]
+      const T = TX(), S = P.SUPPORT_TEXT[lang]
       const wantsHuman = actions.leadForm || actions.offerTeam
       if (reply === T.handoff) reply = S.handoff
       else if (reply === T.problem) reply = S.problem
@@ -118,13 +120,14 @@ export async function chat(sessionId: string, message: string, mode: ChatMode = 
       actions = { leadForm: false, offerTeam: false, ticket: wantsHuman }
     }
     if (lang === 'ar') reply = arabicBrand(reply)
+    if (product === '3eesh' && !support) reply = P.teamFor3eesh(reply)
     const audit = { model: config.CHAT_MODEL, promptVersion: P.PROMPT_VERSION, kbHash: index?.kbHash, ...meta }
     addMessage(sessionId, 'assistant', reply, { audience, latencyMs, ...audit })
     console.log(JSON.stringify({ evt: 'chat', sid: sessionId.slice(0, 8), audience, ms: latencyMs, ...audit }))
     return { reply, audience, lang, actions }
   }
 
-  if (pasted) return done(P.TEXT[lang].content, current, { leadForm: false, offerTeam: false }, { intent: 'provided_content' })
+  if (pasted) return done(TX().content, current, { leadForm: false, offerTeam: false }, { intent: 'provided_content' })
 
   try {
     const rawCls = await classify(clean, history, current)
@@ -135,14 +138,14 @@ export async function chat(sessionId: string, message: string, mode: ChatMode = 
     touchSession(sessionId, audience)
 
     if (cls.intent === 'wants_human') {
-      if (submitted) return done(ackStep(countLeadOffers(sessionId, ackTexts())) === 'received' ? P.TEXT[lang].received : P.TEXT[lang].soon, audience, { leadForm: false, offerTeam: false }, { intent: cls.intent })
-      return done(P.TEXT[lang].handoff, audience, { leadForm: true, offerTeam: false }, { intent: cls.intent })
+      if (submitted) return done(ackStep(countLeadOffers(sessionId, ackTexts())) === 'received' ? TX().received : TX().soon, audience, { leadForm: false, offerTeam: false }, { intent: cls.intent })
+      return done(TX().handoff, audience, { leadForm: true, offerTeam: false }, { intent: cls.intent })
     }
     // Problems and questions about how Accez is built never reach the model's free-text answer: fixed, safe replies only.
-    if (cls.intent === 'problem_report') return done(P.TEXT[lang].problem, audience, { leadForm: false, offerTeam: true }, { intent: cls.intent })
-    if (cls.intent === 'provided_content') return done(P.TEXT[lang].content, audience, { leadForm: false, offerTeam: false }, { intent: cls.intent })
-    if (cls.intent === 'internal') return done(P.TEXT[lang].internal, audience, { leadForm: false, offerTeam: false }, { intent: cls.intent })
-    if (cls.intent === 'abuse') return done(P.TEXT[lang].abuse, audience, { leadForm: false, offerTeam: false }, { intent: cls.intent })
+    if (cls.intent === 'problem_report') return done(TX().problem, audience, { leadForm: false, offerTeam: true }, { intent: cls.intent })
+    if (cls.intent === 'provided_content') return done(TX().content, audience, { leadForm: false, offerTeam: false }, { intent: cls.intent })
+    if (cls.intent === 'internal') return done(TX().internal, audience, { leadForm: false, offerTeam: false }, { intent: cls.intent })
+    if (cls.intent === 'abuse') return done(TX().abuse, audience, { leadForm: false, offerTeam: false }, { intent: cls.intent })
 
     let hits: Hit[] = []
     if (cls.intent === 'question') {
@@ -190,7 +193,7 @@ export async function chat(sessionId: string, message: string, mode: ChatMode = 
     }
 
     if (issue) {
-      return done(P.TEXT[lang].unsure, audience, { leadForm: false, offerTeam: true }, { intent: cls.intent, topScore, unanswered: true, tokensIn, tokensOut, chunkIds, guardIssue: lastIssue })
+      return done(TX().unsure, audience, { leadForm: false, offerTeam: true }, { intent: cls.intent, topScore, unanswered: true, tokensIn, tokensOut, chunkIds, guardIssue: lastIssue })
     }
     const unanswered = cls.intent === 'question' && sawNoAnswer
     // A guardrail among the best matches means the topic is one the team must answer, so always offer the hand-off.
@@ -204,7 +207,7 @@ export async function chat(sessionId: string, message: string, mode: ChatMode = 
     const engaged = history.filter((m) => m.role === 'user').length >= 2
     const step = !support && cls.intent === 'question' && !askSide
       ? leadStep({
-          offers: countLeadOffers(sessionId, [P.TEXT.en.invite, P.TEXT.ar.invite, P.TEXT.en.handoff, P.TEXT.ar.handoff]),
+          offers: countLeadOffers(sessionId, [...P.everyVariant('invite'), ...P.everyVariant('handoff')]),
           submitted: hasLead(sessionId),
           interested: cls.interest || engaged,
         })
@@ -212,15 +215,15 @@ export async function chat(sessionId: string, message: string, mode: ChatMode = 
     const invite = step === 'invite'
     const openForm = step === 'form'
     const ack = submitted && cls.intent === 'question' ? ackStep(countLeadOffers(sessionId, ackTexts())) : 'none'
-    if (ack !== 'none') reply = `${reply}\n\n${ack === 'received' ? P.TEXT[lang].received : P.TEXT[lang].soon}`
+    if (ack !== 'none') reply = `${reply}\n\n${ack === 'received' ? TX().received : TX().soon}`
     // If the answer already asks for their details, the invitation is not repeated; the button is enough.
-    if (invite && !/details|بياناتك|بيانات/i.test(reply)) reply = `${reply}\n\n${P.TEXT[lang].invite}`
-    if (openForm) reply = `${reply}\n\n${P.TEXT[lang].handoff}`
+    if (invite && !/details|بياناتك|بيانات/i.test(reply)) reply = `${reply}\n\n${TX().invite}`
+    if (openForm) reply = `${reply}\n\n${TX().handoff}`
     return done(reply, audience, { leadForm: openForm, offerTeam: !askSide && !openForm && (unanswered || (!support && guardrailTopic) || invite), askSide }, { intent: cls.intent, topScore, unanswered, tokensIn, tokensOut, chunkIds })
   } catch (err) {
     if (err instanceof BudgetError || err instanceof GeminiError) {
       console.error(JSON.stringify({ evt: 'chat_error', sid: sessionId.slice(0, 8), error: err instanceof GeminiError ? err.summary : err.message.slice(0, 160) }))
-      return done(P.TEXT[lang].busy, current, { leadForm: true, offerTeam: false }, { unanswered: true })
+      return done(TX().busy, current, { leadForm: true, offerTeam: false }, { unanswered: true })
     }
     throw err
   }

@@ -84,8 +84,8 @@
   // about (?product=3eesh in the address, then { type: 'accez-page', product } on every page change); the assistant stays the same.
   const SITE = {
     accez: {
-      en: { title: STR.en.title, dialog: STR.en.dialog, typing: STR.en.typing, greeting: STR.en.greeting, chips: STR.en.chips },
-      ar: { title: STR.ar.title, dialog: STR.ar.dialog, typing: STR.ar.typing, greeting: STR.ar.greeting, chips: STR.ar.chips },
+      en: { title: STR.en.title, dialog: STR.en.dialog, typing: STR.en.typing, greeting: STR.en.greeting, chips: STR.en.chips, privacy: STR.en.privacy, thanks: STR.en.thanks },
+      ar: { title: STR.ar.title, dialog: STR.ar.dialog, typing: STR.ar.typing, greeting: STR.ar.greeting, chips: STR.ar.chips, privacy: STR.ar.privacy, thanks: STR.ar.thanks },
     },
     '3eesh': {
       en: {
@@ -97,6 +97,8 @@
           ['Get started', 'How do I get started on 3eesh.life?'],
           ['Talk to the team', "I'd like to talk to the team about 3eesh.life"],
         ],
+        privacy: 'By sending your details you agree that the 3eesh.life team may contact you about your request. Your messages in this chat are stored to help us answer you.',
+        thanks: (n) => `Thank you, ${n}. We've received your details and the 3eesh.life team will follow up with you.`,
       },
       ar: {
         title: 'مساعد 3eesh.life', dialog: 'محادثة مساعد 3eesh.life', typing: 'مساعد 3eesh.life يكتب الآن',
@@ -107,6 +109,8 @@
           ['كيف أبدأ', 'كيف أبدأ على منصة 3eesh.life؟'],
           ['تحدث مع الفريق', 'أرغب في التحدث مع الفريق عن 3eesh.life'],
         ],
+        privacy: 'بإرسال بياناتك فإنك توافق على أن يتواصل معك فريق 3eesh.life بخصوص طلبك. تُحفظ رسائلك في هذه المحادثة لمساعدتنا في الرد عليك.',
+        thanks: (n) => `شكرًا ${n}. استلمنا بياناتك وسيتواصل معك فريق 3eesh.life.`,
       },
     },
   }
