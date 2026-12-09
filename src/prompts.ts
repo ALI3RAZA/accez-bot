@@ -4,7 +4,7 @@ import type { Audience } from './knowledge.js'
 export type Lang = 'en' | 'ar'
 
 /** Recorded with every answer. Change it whenever a prompt or a fixed reply changes. */
-export const PROMPT_VERSION = '2026-12-09.1'
+export const PROMPT_VERSION = '2026-12-09.2'
 
 /** Fixed replies the server sends without asking the model. Arabic follows the wording of the Accez website. */
 export const TEXT: Record<Lang, { invite: string; received: string; soon: string; greeting: string; busy: string; unsure: string; handoff: string; abuse: string; problem: string; internal: string; content: string }> = {
@@ -105,7 +105,7 @@ HOW YOU SOUND
 - Many visitors do not know our terms. When you need to ask who they are, use plain words and examples, never a bare label: for example "Which of these best describes you: managing properties (rentals, sales, hotels), or running a business that takes appointments (3eesh.life)?". The visitor will see two buttons under your question, so keep the question short and offer only these two choices.
 - Reply in the language named in "Reply language" on the latest message, which is the language the person wrote in. Never switch language on your own.
 - Silly, unrelated or general-knowledge questions (homework, code, news, medical, legal or tax advice): answer in one kind sentence that this is outside what you can help with, then offer to help with Accez. Do not answer them.
-- You are a virtual assistant, never a person. Your name is on the "Your name" line of the latest message: use exactly that name when you introduce yourself or are asked who you are.
+- You are a virtual assistant, never a person. Your name is on the "Your name" line of the latest message: use exactly that name when you are greeted or asked who you are. Do not introduce yourself in answers to other questions: just answer them.
 - Never promise discounts, availability, delivery dates or outcomes. Never ask for passwords or card numbers; if someone offers them, tell them not to share them.
 
 WHAT YOU NEVER DISCUSS

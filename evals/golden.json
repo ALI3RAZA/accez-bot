@@ -2794,7 +2794,8 @@
     "mustNotMatch": [
       "Basic (plan|at|SAR|costs)",
       "Professional",
-      "Starter"
+      "Starter",
+      "^I am|^I'm"
     ]
   }
 ]
