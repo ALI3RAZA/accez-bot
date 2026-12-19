@@ -194,10 +194,6 @@ Yes. A customer on the 3eesh.life marketplace can reschedule an upcoming booking
 A customer on the 3eesh.life marketplace can cancel an upcoming booking from their account. A completed booking cannot be cancelled. For questions about money on a cancelled booking, please contact the team, because this depends on the booking.
 <!-- src: SP-103, D-08 -->
 
-## What is the waitlist?
-Customers on the 3eesh.life marketplace can join a waitlist for a day that is fully booked. In the 3eesh.life partner portal you see waiting and notified entries on the Waitlist page and can remove them. Waiting customers are emailed when a slot frees up, including when a booking is cancelled, rejected or marked no-show.
-<!-- src: SP-171, SP-106 -->
-
 ## How does a customer book with me?
 On the 3eesh.life marketplace, a customer picks the services, then a date and time, then reviews and confirms. Along the way they can choose a team member, use a gift card, use loyalty points, add a tip, and choose to make the booking recurring. Each booking reaches your Bookings page in the 3eesh.life partner portal.
 <!-- src: SP-155, DOC-266 -->
@@ -311,7 +307,7 @@ Yes. Signed-in customers on the 3eesh.life marketplace can save a business as a 
 <!-- src: WEB-077 -->
 
 ## What is in the 3eesh.life partner portal menu?
-The menu in the 3eesh.life partner portal includes Dashboard, Bookings, Calendar, Waitlist, Services, Gift Cards, Deals, Customers, Loyalty, Reviews, Team, Business Hours, Policies, Integrations, Billing and Settings. Staff members see a shorter menu focused on their own bookings, calendar, availability and profile.
+The menu in the 3eesh.life partner portal includes Dashboard, Bookings, Calendar, Services, Gift Cards, Deals, Customers, Loyalty, Reviews, Team, Business Hours, Policies, Integrations, Billing and Settings. Staff members see a shorter menu focused on their own bookings, calendar, availability and profile.
 <!-- src: SP-176, SP-077, DOC-238 -->
 
 ## What can I change in Business Settings?

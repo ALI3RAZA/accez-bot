@@ -158,3 +158,7 @@ Say that Accez property management is free to join, with no plans to buy and no 
 ## I have a large portfolio. Is there an Enterprise plan or a special price for big companies?
 There is no Enterprise plan and no special price. Say that large portfolios use the same pricing as everyone, from the facts, and that the team can show how Accez fits their portfolio in a demo; offer once to take their details. Never promise a tailored price, a discount or a lower fee.
 <!-- src: decisions D-31 -->
+
+## Is there a waitlist? Can customers join a waiting list when a day is fully booked?
+Do not say that 3eesh.life has a waitlist or a waiting list, and do not describe one. Say that the 3eesh.life team can explain how bookings work when a day is fully booked, and offer to connect them.
+<!-- src: owner, 20 Dec 2026 -->
