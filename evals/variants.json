@@ -183,8 +183,8 @@
   "q": "whats the monthly price for providers",
   "audience": "general",
   "expect": [
-   "How much do the Starter and Growth plans cost per month?",
-   "Service provider plans and prices"
+   "What plans does 3eesh.life have? How much does 3eesh.life cost?",
+   "3eesh.life pricing"
   ]
  },
  {
@@ -192,8 +192,8 @@
   "q": "how much per month if im a salon",
   "audience": "general",
   "expect": [
-   "How much do the Starter and Growth plans cost per month?",
-   "Service provider plans and prices"
+   "What plans does 3eesh.life have? How much does 3eesh.life cost?",
+   "3eesh.life pricing"
   ]
  },
  {
@@ -201,8 +201,8 @@
   "q": "starter vs growth cost",
   "audience": "general",
   "expect": [
-   "How much do the Starter and Growth plans cost per month?",
-   "Service provider plans and prices"
+   "What plans does 3eesh.life have? How much does 3eesh.life cost?",
+   "3eesh.life pricing"
   ]
  },
  {
@@ -210,8 +210,8 @@
   "q": "كم سعر الباقة الشهرية لمقدم الخدمة",
   "audience": "general",
   "expect": [
-   "How much do the Starter and Growth plans cost per month?",
-   "Service provider plans and prices"
+   "What plans does 3eesh.life have? How much does 3eesh.life cost?",
+   "3eesh.life pricing"
   ]
  },
  {
@@ -219,8 +219,8 @@
   "q": "بكم الاشتراك الشهري",
   "audience": "general",
   "expect": [
-   "How much do the Starter and Growth plans cost per month?",
-   "Service provider plans and prices"
+   "What plans does 3eesh.life have? How much does 3eesh.life cost?",
+   "3eesh.life pricing"
   ]
  },
  {
@@ -228,8 +228,8 @@
   "q": "is there a free version",
   "audience": "general",
   "expect": [
-   "Plans overview",
-   "Property management Free plan"
+   "Are there plans or tiers?",
+   "Is Accez property management free? What does it cost?"
   ]
  },
  {
@@ -237,8 +237,8 @@
   "q": "can i try without paying anything",
   "audience": "general",
   "expect": [
-   "Plans overview",
-   "Property management Free plan"
+   "Are there plans or tiers?",
+   "Is Accez property management free? What does it cost?"
   ]
  },
  {
@@ -246,8 +246,8 @@
   "q": "what packages do you have",
   "audience": "general",
   "expect": [
-   "Plans overview",
-   "Property management Free plan"
+   "Are there plans or tiers?",
+   "Is Accez property management free? What does it cost?"
   ]
  },
  {
@@ -255,8 +255,8 @@
   "q": "do i need a credit card to start",
   "audience": "general",
   "expect": [
-   "Plans overview",
-   "Property management Free plan"
+   "Are there plans or tiers?",
+   "Is Accez property management free? What does it cost?"
   ]
  },
  {
@@ -264,8 +264,8 @@
   "q": "فيه نسخة مجانية؟",
   "audience": "general",
   "expect": [
-   "Plans overview",
-   "Property management Free plan"
+   "Are there plans or tiers?",
+   "Is Accez property management free? What does it cost?"
   ]
  },
  {
@@ -273,8 +273,8 @@
   "q": "ايش الباقات الموجودة",
   "audience": "general",
   "expect": [
-   "Plans overview",
-   "Property management Free plan"
+   "Are there plans or tiers?",
+   "Is Accez property management free? What does it cost?"
   ]
  },
  {

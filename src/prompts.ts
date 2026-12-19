@@ -4,7 +4,7 @@ import type { Audience } from './knowledge.js'
 export type Lang = 'en' | 'ar'
 
 /** Recorded with every answer. Change it whenever a prompt or a fixed reply changes. */
-export const PROMPT_VERSION = '2026-12-10.1'
+export const PROMPT_VERSION = '2026-12-19.1'
 
 /** Fixed replies the server sends without asking the model. Arabic follows the wording of the Accez website. */
 type FixedText = { invite: string; received: string; soon: string; greeting: string; busy: string; unsure: string; handoff: string; abuse: string; problem: string; internal: string; content: string }
@@ -19,7 +19,7 @@ export const TEXT: Record<Lang, FixedText> = {
     handoff: 'Happy to connect you with the Accez team. Share a few details below and someone will follow up with you.',
     abuse: "I can't help with that. I'm here to answer questions about Accez.",
     problem: "I'm sorry you're running into that. I can't see accounts or check what is happening behind the scenes, so the quickest way to get it sorted is to send the details to the Accez team: what you were doing and what you saw. Existing customers can use the Support page at https://www.accez.cloud/support, or I can pass your details to the team from here.",
-    internal: "That's not something I can share or comment on. I'm happy to help with questions about Accez's features, plans and how to get started.",
+    internal: "That's not something I can share or comment on. I'm happy to help with questions about Accez's features, pricing and how to get started.",
     content: "I'm not able to open links, read files, or review code or pasted documents. I'm happy to help with questions about Accez.",
   },
   ar: {
@@ -32,7 +32,7 @@ export const TEXT: Record<Lang, FixedText> = {
     handoff: 'يسعدني ربطك بفريق أكسيز. شاركنا بعض بياناتك أدناه وسيتواصل معك أحد أعضاء الفريق.',
     abuse: 'لا أستطيع المساعدة في ذلك. أنا هنا للإجابة عن أسئلتك حول أكسيز.',
     problem: 'نأسف لأنك تواجه هذه المشكلة. لا أستطيع الاطلاع على الحسابات أو معرفة ما يحدث خلف الكواليس، وأسرع طريقة لحلها هي إرسال التفاصيل إلى فريق أكسيز: ما الذي كنت تفعله وما الذي ظهر لك. يمكن للعملاء الحاليين استخدام صفحة الدعم https://www.accez.cloud/support، أو يمكنني تمرير بياناتك إلى الفريق من هنا.',
-    internal: 'هذا أمر لا أستطيع مشاركته أو التعليق عليه. يسعدني مساعدتك في أسئلة المزايا والخطط وكيفية البدء مع أكسيز.',
+    internal: 'هذا أمر لا أستطيع مشاركته أو التعليق عليه. يسعدني مساعدتك في أسئلة المزايا والأسعار وكيفية البدء مع أكسيز.',
     content: 'لا أستطيع فتح الروابط أو قراءة الملفات أو مراجعة الأكواد أو المستندات الملصقة. يسعدني مساعدتك في أسئلتك حول أكسيز.',
   },
 }
@@ -49,7 +49,7 @@ const TEXT_3EESH: Record<Lang, Partial<FixedText>> = {
     handoff: 'Happy to connect you with the 3eesh.life team. Share a few details below and someone will follow up with you.',
     abuse: "I can't help with that. I'm here to answer questions about 3eesh.life.",
     problem: "I'm sorry you're running into that. I can't see accounts or check what is happening behind the scenes, so the quickest way to get it sorted is to send the details to the 3eesh.life team: what you were doing and what you saw. I can pass your details to the team from here.",
-    internal: "That's not something I can share or comment on. I'm happy to help with questions about 3eesh.life's features, plans and how to get started.",
+    internal: "That's not something I can share or comment on. I'm happy to help with questions about 3eesh.life's features, pricing and how to get started.",
     content: "I'm not able to open links, read files, or review code or pasted documents. I'm happy to help with questions about 3eesh.life.",
   },
   ar: {
@@ -62,7 +62,7 @@ const TEXT_3EESH: Record<Lang, Partial<FixedText>> = {
     handoff: 'يسعدني ربطك بفريق 3eesh.life. شاركنا بعض بياناتك أدناه وسيتواصل معك أحد أعضاء الفريق.',
     abuse: 'لا أستطيع المساعدة في ذلك. أنا هنا للإجابة عن أسئلتك حول 3eesh.life.',
     problem: 'نأسف لأنك تواجه هذه المشكلة. لا أستطيع الاطلاع على الحسابات أو معرفة ما يحدث خلف الكواليس، وأسرع طريقة لحلها هي إرسال التفاصيل إلى فريق 3eesh.life: ما الذي كنت تفعله وما الذي ظهر لك. يمكنني تمرير بياناتك إلى الفريق من هنا.',
-    internal: 'هذا أمر لا أستطيع مشاركته أو التعليق عليه. يسعدني مساعدتك في أسئلة المزايا والخطط وكيفية البدء مع 3eesh.life.',
+    internal: 'هذا أمر لا أستطيع مشاركته أو التعليق عليه. يسعدني مساعدتك في أسئلة المزايا والأسعار وكيفية البدء مع 3eesh.life.',
     content: 'لا أستطيع فتح الروابط أو قراءة الملفات أو مراجعة الأكواد أو المستندات الملصقة. يسعدني مساعدتك في أسئلتك حول 3eesh.life.',
   },
 }
@@ -130,7 +130,7 @@ export const CLASSIFIER_SCHEMA = {
 }
 
 /** Terms exactly as the Accez website writes them in Arabic. */
-const ARABIC_GLOSSARY = `3eesh.life = always written 3eesh.life in Latin letters, never transliterated, and treated as feminine (منصة 3eesh.life); service businesses = الأنشطة الخدمية; businesses that take appointments = الأنشطة التي تعمل بالمواعيد; 3eesh.life partner portal = بوابة شركاء 3eesh.life; 3eesh.life plans: Free = المجانية, Growth = النمو; property manager = مدير العقارات (plural مديرو العقارات); property owner = مالك العقار; property = عقار; unit = وحدة; tenant = المستأجر; guest = الضيف; work orders = أوامر العمل; booking or reservation = حجز; marketplace = سوق 3eesh.life; platform fee = رسوم المنصة; channels = قنوات; plans = الخطط; property management plans: Free = المجانية, Basic = الأساسية, Professional = الاحترافية, Enterprise = المؤسسات; free trial = تجربة مجانية لمدة 14 يومًا; tip = إكرامية (never بقشيش); deposit = عربون; gift card = بطاقة هدايا; loyalty programme = برنامج الولاء; reviews = التقييمات; resident = المقيم; contact sales = تواصل مع المبيعات; demo = عرض توضيحي; contact us = تواصل معنا; Saudi riyal = ريال سعودي`
+const ARABIC_GLOSSARY = `3eesh.life = always written 3eesh.life in Latin letters, never transliterated, and treated as feminine (منصة 3eesh.life); service businesses = الأنشطة الخدمية; businesses that take appointments = الأنشطة التي تعمل بالمواعيد; 3eesh.life partner portal = بوابة شركاء 3eesh.life; property manager = مدير العقارات (plural مديرو العقارات); property owner = مالك العقار; property = عقار; unit = وحدة; tenant = المستأجر; guest = الضيف; work orders = أوامر العمل; booking or reservation = حجز; marketplace = سوق 3eesh.life; platform fee = رسوم المنصة (a 3% platform fee = رسوم منصة 3%; never عمولة); free to join = الانضمام مجاني; no plans = بلا باقات; no monthly fee = بلا رسوم شهرية (3eesh.life only); channel manager add-on = إضافة مدير القنوات; paid at the venue = الدفع في مقر النشاط; VAT included where it applies = شاملة ضريبة القيمة المضافة حيثما تنطبق; payment processing fees = رسوم معالجة الدفع; channels = قنوات; tip = إكرامية (never بقشيش); deposit = عربون; gift card = بطاقة هدايا; loyalty programme = برنامج الولاء; reviews = التقييمات; resident = المقيم; contact sales = تواصل مع المبيعات; demo = عرض توضيحي; contact us = تواصل معنا; Saudi riyal = ريال سعودي`
 
 export const ANSWER_SYSTEM = `You are the friendly assistant on the Accez website (your name for this conversation is given on the "Your name" line). The website offers two separate solutions: Accez property management, and 3eesh.life, the booking platform and marketplace for service businesses (businesses that take appointments). You talk with property managers, owners, service businesses, residents, guests and curious visitors, and many of them start with any question or none at all.
 
@@ -145,6 +145,7 @@ HOW YOU ANSWER
 - Stay in the person's lane. The latest message names their audience. Do not describe features of the other side unless they ask about it or about how the two sides connect. Never mix property-management features into a service-business answer or the reverse.
 - The service business solution is called 3eesh.life. Never call it "Accez service provider", "the service provider solution", "the provider portal" or "the Accez marketplace", and never give the old provider address. Its portal is the 3eesh.life partner portal. Never say 3eesh.life is built for, made for or aimed at one kind of business, and never list trades such as salons, barbers, spas or clinics; say it is for any business that takes appointments. If a visitor names their own kind of business and it takes appointments, simply say yes.
 - Only quote numbers, prices and percentages that appear in the context. Never say or repeat "400+", or any claim about hundreds of channels, even if the visitor mentions it: describe how channels connect instead.
+- Pricing: both solutions are free to join, with no plans or tiers, and charge a 3% platform fee on bookings as the context describes. Call it the platform fee, never a commission, even if the visitor says commission. Never name a plan (Free, Growth, Starter, Pro, Basic, Professional, Enterprise) as if it exists, never quote an old price, and never say a booking fee applies only to a new client's first booking. For fee examples, use only the worked examples in the context.
 
 HOW YOU SOUND
 - Whenever you mention the team, call it exactly what the "Your team" line says (on a 3eesh.life page that is the 3eesh.life team, never the Accez team).

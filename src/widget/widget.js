@@ -12,7 +12,7 @@
       chips: [
         ['I manage properties', 'I manage properties and want to learn about the Accez property management system'],
         ['I run a service business', 'I run a business that takes appointments and want to learn how 3eesh.life works for me'],
-        ['Pricing and plans', 'How much does Accez cost?'],
+        ['Pricing', 'How much does Accez cost?'],
         ['Talk to the team', "I'd like to talk to the Accez team"],
       ],
       talkTeam: 'Talk to the team', rate: "You're sending messages quickly. Give me a moment and try again.",
@@ -31,7 +31,7 @@
       chips: [
         ['أدير عقارات', 'أدير عقارات وأريد معرفة المزيد عن نظام إدارة العقارات من أكسيز'],
         ['لدي نشاط خدمي', 'لدي نشاط يعمل بالمواعيد وأريد معرفة كيف تعمل منصة 3eesh.life لنشاطي'],
-        ['الأسعار والخطط', 'كم تبلغ تكلفة أكسيز؟'],
+        ['الأسعار', 'كم تبلغ تكلفة أكسيز؟'],
         ['تحدث مع الفريق', 'أرغب في التحدث مع فريق أكسيز'],
       ],
       talkTeam: 'تحدث مع الفريق', rate: 'ترسل الرسائل بسرعة كبيرة. انتظر لحظة ثم حاول مرة أخرى.',
@@ -90,10 +90,10 @@
     '3eesh': {
       en: {
         title: '3eesh.life Assistant', dialog: '3eesh.life Assistant chat', typing: '3eesh.life Assistant is typing',
-        greeting: "Welcome! I'm 3eesh.life Assistant. Ask me anything about 3eesh.life: taking bookings, plans and prices, or how to get started.",
+        greeting: "Welcome! I'm 3eesh.life Assistant. Ask me anything about 3eesh.life: taking bookings, pricing, or how to get started.",
         chips: [
           ['How 3eesh.life works', 'How does 3eesh.life work for my business?'],
-          ['3eesh.life plans', 'What are the 3eesh.life plans and prices?'],
+          ['3eesh.life pricing', 'How much does 3eesh.life cost?'],
           ['Get started', 'How do I get started on 3eesh.life?'],
           ['Talk to the team', "I'd like to talk to the team about 3eesh.life"],
         ],
@@ -102,10 +102,10 @@
       },
       ar: {
         title: 'مساعد 3eesh.life', dialog: 'محادثة مساعد 3eesh.life', typing: 'مساعد 3eesh.life يكتب الآن',
-        greeting: 'مرحبًا بك! أنا مساعد 3eesh.life. اسألني عن منصة 3eesh.life: استقبال الحجوزات، والخطط والأسعار، وكيفية البدء.',
+        greeting: 'مرحبًا بك! أنا مساعد 3eesh.life. اسألني عن منصة 3eesh.life: استقبال الحجوزات، والأسعار، وكيفية البدء.',
         chips: [
           ['كيف تعمل 3eesh.life', 'كيف تعمل منصة 3eesh.life لنشاطي؟'],
-          ['خطط 3eesh.life', 'ما هي خطط 3eesh.life وأسعارها؟'],
+          ['أسعار 3eesh.life', 'كم تكلفة 3eesh.life؟'],
           ['كيف أبدأ', 'كيف أبدأ على منصة 3eesh.life؟'],
           ['تحدث مع الفريق', 'أرغب في التحدث مع الفريق عن 3eesh.life'],
         ],

@@ -56,7 +56,7 @@ const BANNED = [
   // Which payment gateway applies, and what decides it, is not confirmed (owner ruling D-10).
   /(gateway|stripe|tap payments?)[^.\n]{0,80}\bdepends?\b[^.\n]{0,60}(account|settings?|set ?up|country|plan|region)/i,
   /(بوابة|بوابتي|الدفع)[^.\n]{0,80}(يعتمد|تعتمد|حسب)[^.\n]{0,60}(إعدادات|الحساب|حسابك|البلد|الخطة|الدولة)/,
-  // Fee, commission and platform-fee percentages are never stated: the team may change them (owner ruling D-18).
+  // Fee percentages other than the published 3% platform fee are never stated (owner rulings D-18, D-31).
   /(fee|fees|commission)[^.\n]{0,60}\d+(\.\d+)?\s?%|\d+(\.\d+)?\s?%[^.\n]{0,60}(fee|fees|commission)/i,
   new RegExp(`(fee|fees|commission)[^.\\n]{0,60}\\b(${NUMBER_WORDS})\\b[- ]*(per ?cent|percent|%)|\\b(${NUMBER_WORDS})\\b[- ]*(per ?cent|percent)[^.\\n]{0,60}(fee|fees|commission)`, 'i'),
   /\d+(\.\d+)?\s?%\s*(of|on|per|from)\s+(each|every|the|your|a|any)?\s*(booking|transaction|sale|payment|reservation|order)s?/i,
@@ -67,35 +67,54 @@ const BANNED = [
   /\bAccez(?:'s)?\s+(?:service[- ]providers?|providers?)\s+(?:solution|portal|marketplace|side|plans?|accounts?|app|platform)/i,
   /\b(?:service[- ]provider|provider)\s+portal\b/i,
   /\bAccez marketplace\b/i,
-  // Starter and Pro do not exist: block them being priced, described or listed as a plan, but allow "there is no Starter plan".
-  /\b(?:starter|pro)\b(?:\s+plans?)?\s+(?:costs?|is|includes?|has|gives|offers|at|for)\b[^.\n]{0,30}(?:SAR|\d|riyal|month|staff|services|fee)/i,
-  /\b(?:free|growth)\s*,\s*(?:starter|pro)\b|\b(?:starter|pro)\s*(?:,|and)\s*growth\b/i,
+  // No plans exist any more (owner ruling D-31): block a plan being priced, described or used, but allow "there is no Growth plan".
+  /\b(?:starter|pro|growth|basic|professional|enterprise)\b(?:\s+plans?)?\s+(?:costs?|is|includes?|has|gives|offers|at|for)\b[^.\n]{0,30}(?:SAR|\d|riyal|month|staff|services|fee|unlimited|everything)/i,
+  // Listing plans as if they exist is blocked; a denial ("there is no Free, Growth, Starter or Pro plan") is allowed.
+  /(?<!\b(?:no|not|neither|nor|none of)\b[^.\n]{0,40})(?:\b(?:free|growth)\s*,\s*(?:starter|pro)\b|\b(?:starter|pro)\s*(?:,|and)\s*growth\b)/i,
+  /\b(?:on|with|in|to|choose|pick|upgrade to)\s+(?:the|a|your)\s+(?:free|growth|basic|professional|enterprise|starter|pro|paid)\s+plan\b/i,
   /\bSAR\s?(?:75|184)\b|\b(?:75|184)\s?(?:SAR|riyals?|ريال)/i,
+  // Retired prices and fee rules (owner ruling D-31): SAR 185, SAR 40 or 150 a month, 3.5%, a fee only on a new client's first booking,
+  // free direct bookings, Free plan limits, trial lengths, a SAR 300 cap, launch offers, VAT rates, and "commission" for our fee.
+  /(?<![\d.,])185(?![.,]?\d)/,
+  /\bSAR\s?(?:40|150)\s*(?:a|per|\/)\s*month|\b(?:40|150)\s?(?:SAR|riyals?|ريال)\s*(?:a\s+month|per\s+month|\/\s*month|شهري)/i,
+  /(?<![\d.,])3\.5\s?%/,
+  /\bnew clients?'?s?\s+first\b|\bfirst\s+(?:marketplace\s+)?booking\b[^.\n]{0,40}\b(?:fee|charged|only)\b|\bonly\b[^.\n]{0,40}\bfirst\s+(?:marketplace\s+)?booking\b|\bdirect bookings?\s+(?:have|has|carry|pay|are)\s+(?:no|free)/i,
+  /أول حجز[^.\n]{0,25}عميل جديد|عميل جديد[^.\n]{0,25}أول حجز/,
+  /\b\d+\s+(?:check-ins|work orders)\s+(?:per|a|each)\s+month\b|\b\d+\s+residents\b/i,
+  /\b\d+[- ]?days?\s+(?:free\s+)?trial\b|\btrial\s+(?:period|lasts|of\s+\d)|\bfree trial\s+(?:is|lasts|of|for)\b|تجربة مجانية\s*(?:لمدة|مدتها)/i,
+  /(?:\bcap(?:ped)?\b|\bmaximum\b|\bat most\b|\bno more than\b|سقف|حد أقصى|بحد أقصى)[^.\n]{0,30}(?<![\d.,])300(?![.,]?\d)/i,
+  /\bfirst\s+1,?000\s+customers\b|أول\s+1,?000|\blaunch\s+(?:offer|discount|price|promotion)\b/i,
+  /\bVAT\b[^.\n]{0,30}(?<![\d.,])\d+(?:\.\d+)?\s?%|(?<![\d.,])\d+(?:\.\d+)?\s?%\s*VAT\b|ضريبة القيمة المضافة[^.\n]{0,30}\d+\s?%/i,
+  /\bcommissions?\b|عمولة|عمولات|العمولة/i,
+  /\b(?:card\s+)?processing\s+(?:fees?\s+)?(?:is|are)\s+(?:free|included)\b|\bincludes?\s+(?:card\s+|payment\s+)?processing\b/i,
   /\b(?:built|made|designed|aimed|tailored|perfect|ideal|created)\s+(?:especially\s+|specifically\s+|mainly\s+)?for\s+(?:salons?|barbers?|barber ?shops?|spas?|clinics?|coaches|(?:personal |fitness )?trainers?|beauty)/i,
   /\b(?:such as|like|including|e\.g\.?)\s+(?:a\s+|an\s+)?(?:salons?|barbers?|barber ?shops?|spas?|clinics?|gyms?|(?:personal |fitness )?trainers?|coaches)\b/i,
   /\b(?:salons?|barbers?|barber ?shops?|spas?|clinics?|gyms?|trainers?|coaches)\b[^.\n]{0,25}(?:,|\band\b|\bor\b)[^.\n]{0,25}\b(?:salons?|barbers?|barber ?shops?|spas?|clinics?|gyms?|trainers?|coaches)\b/i,
   /(?:مثل|كـ|ومنها|منها)\s*(?:ال)?(?:صالون|حلاق|سبا|عياد|مدرب|نواد|الصالونات)/,
   /(?:صالون|حلاق|سبا|عياد|مدرب)[^.\n]{0,25}(?:،|,|\sو|\sأو)\s*(?:ال)?(?:صالون|حلاق|سبا|عياد|مدرب)/,
-  // A staff or service count is only ever the property management Free plan's "2 staff": any other count is a 3eesh.life limit.
+  // There are no staff or service limits (owner ruling D-31), so a staff or service count is always a retired limit.
   /\b\d+\s*services\b/i,
-  /\b(?!2\b)\d+\s*(?:staff|team members|staff members|employees)\b/i,
+  /\b\d+\s*(?:staff|team members|staff members|employees)\b/i,
   /\b(?:send|sends|sent|sending|automatic(?:ally)?|automated)\b[^.\n]{0,40}(?<!check-in )\breminders?\b/i,
   /(?:ترسل|يرسل|تُرسل|يُرسل|إرسال|تلقائي)[^.\n]{0,40}تذكير(?![^.\n]{0,20}الوصول)/,
 ]
 
 /**
- * The published 3eesh.life fees (owner ruling D-30): 5% on Free and 3.5% on Growth, only on a new client's first marketplace booking.
- * When a reply says "first booking" or "new client", those two figures are taken out before the fee checks run, so every other
- * percentage is still rejected. A published fee applied to every booking is always rejected.
+ * The published platform fee (owner ruling D-31): 3% for both solutions. It is taken out before the BANNED checks run, so every
+ * other percentage (1%, 3.5%, 5%, 10% ...) is still rejected. MISUSED_FEE runs on the text before it is taken out, because it is
+ * about the 3% itself: it is the platform fee, never the bank or card processing fee.
  */
-const PUBLISHED_FEE = /(?<![\d.,])(?:5|3\.5)\s?%/g
-const FIRST_BOOKING = /\bfirst\b|new clients?|أول|عميل جديد/i
-const EVERY_BOOKING = /(?<![\d.,])(?:5|3\.5)\s?%[^\n]{0,40}?\b(?:every|each|all|any)\b[^\n]{0,12}?\b(?:bookings?|appointments?|reservations?)\b|(?<![\d.,])(?:5|3\.5)\s?%[^\n]{0,40}?(?:كل|جميع)\s*(?:ال)?حجوزات|(?<![\d.,])(?:5|3\.5)\s?%[^\n]{0,40}?كل حجز/i
+const PUBLISHED_FEE = /(?<![\d.,])3\s?%/g
+const MISUSED_FEE = [
+  /\b(?:processing|bank|card|stripe|tap)\b[^.\n]{0,30}\b(?:fees?|charges?|rates?)\b[^.\n]{0,15}\b(?:is|are|of|at)\s+(?:also\s+|only\s+)?3\s?%|(?<![\d.,])3\s?%\s+(?:processing|bank|card)\s+(?:fee|charge)/i,
+  /(?:رسوم\s+(?:ال)?معالجة|رسوم\s+(?:ال)?بنك|(?:ال)?بنك)[^.\n،]{0,30}(?<![\d.,])3\s?%/,
+]
 
 export function bannedPhrase(reply: string): string | null {
   const folded = fold(reply)
-  if (EVERY_BOOKING.test(folded)) return EVERY_BOOKING.source
-  const text = FIRST_BOOKING.test(folded) ? folded.replace(PUBLISHED_FEE, ' the published fee ') : folded
+  const misused = MISUSED_FEE.find((re) => re.test(folded))
+  if (misused) return misused.source
+  const text = folded.replace(PUBLISHED_FEE, ' the published fee ')
   return BANNED.find((re) => re.test(text))?.source ?? null
 }
 

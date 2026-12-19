@@ -3,8 +3,8 @@ audience: pms
 ---
 
 ## How do I sign up for the Accez property management system?
-You sign up on the sign-up page of the Accez property management system. You enter your first name, last name, email, phone number (with a country-code picker, Saudi Arabia +966 by default), a password and the password again. You also tick the SMS consent and Terms boxes and complete a reCAPTCHA. There is no separate "start free trial" page: you choose your plan later, during onboarding. A phone number that is already registered is rejected.
-<!-- src: DOC-001, PMS-001, PMS-002, DOC-006 -->
+You sign up on the sign-up page of the Accez property management system. You enter your first name, last name, email, phone number (with a country-code picker, Saudi Arabia +966 by default), a password and the password again. You also tick the SMS consent and Terms boxes and complete a reCAPTCHA. Joining is free, with no plans to buy. A phone number that is already registered is rejected.
+<!-- src: DOC-001, PMS-001, PMS-002, DOC-006, decisions D-31 -->
 
 ## Do I have to verify my email and phone after signing up?
 Yes. In the Accez property management system, a new account cannot log in until both the email address and the phone number are verified. You enter a 6-digit code sent by email and a 4-digit code sent by SMS. Each code has a 6-minute countdown, and you can ask for a new code once the timer reaches zero. When both are verified, a new property manager is taken to the company setup wizard.
@@ -79,52 +79,36 @@ The property manager's menu in the Accez property management system includes Das
 <!-- src: PMS-070, PMS-021, PMS-339 -->
 
 ## What plans does the Accez property management system offer?
-Property managers can choose from four plans: Free, Basic, Professional and Enterprise. The Free plan costs nothing and needs no credit card. Basic and Professional are paid plans, and Enterprise is a custom plan quoted to your needs. You can pick a plan during onboarding in the Accez property management system.
-<!-- src: D-05, PMS-026, WEB-085, WEB-087, WEB-092 -->
+None: the Accez property management system has no plans or tiers. It is free to join, with no plans to buy, and every property manager gets the same system. There is no Free, Basic, Professional or Enterprise plan to choose. It takes a 3% platform fee on bookings paid through Accez, and the only optional extra is the channel manager add-on at SAR 112.50 a month (USD 30). The pricing is on https://www.accez.cloud/pricing/property-managers/.
+<!-- src: website pricing page, decisions D-31 -->
 
-## What are the limits of the Free plan?
-On the Free plan of the Accez property management system you can have 1 property, 5 units, 5 residents and 2 staff members. Each month you can have up to 10 check-ins and 10 work orders. When you try to go beyond a limit, the system stops you and asks you to upgrade.
-<!-- src: D-05, D-06, DOC-011, DOC-012, PMS-031, PMS-032 -->
+## Are there limits on properties, units, residents, staff, check-ins or work orders?
+No. The Accez property management system has no plan restrictions or caps: there is no limit on properties, units, residents, staff, check-ins or work orders. Every property manager gets the same system, whatever the size of the portfolio.
+<!-- src: website pricing page, decisions D-31 -->
 
-## What happens when I reach a Free plan limit?
-In the Accez property management system, adding more than the Free plan allows is rejected with a message to upgrade. For example, trying to add a second property shows that you have reached your Free plan limit of 1 property and should upgrade. Once a property is at its unit limit, further unit additions are blocked too. The same applies to residents, monthly check-ins and monthly work orders.
-<!-- src: PMS-032, DOC-015, DOC-018, D-05 -->
+## What is the platform fee on Accez property management?
+Accez property management takes a 3% platform fee on every unit reservation and every service booking paid through Accez. Reservations that come in from Airbnb, Booking.com or Expedia through the channel manager carry no Accez platform fee, because those channels collect the payment. Reservations your staff enter themselves carry the fee only when they are paid through Accez. The fee is deducted from the payout. The 3% platform fee is separate from any payment processing fees that apply. Processing fees depend on the provider (Stripe or Tap), the payment method and the merchant agreement.
+<!-- src: website pricing page and FAQ, decisions D-31 -->
 
-## Is there a platform fee on the Free plan?
-Yes. A standard platform fee applies if you are a property manager on the Free plan of the Accez property management system. For the current amount, or for the fee on a paid plan, please check your account or contact the Accez team.
-<!-- src: D-01, D-18 -->
-
-## What do paid plans pay in platform fees?
-In the Accez property management system, the platform fee for unit reservations and for resident and guest service bookings is a percentage that is set out in your account and in your order form. For the exact percentage on your plan, please check your account or contact the Accez team.
-<!-- src: WEB-120 -->
+## What is the Accez platform fee calculated on? What about deposits?
+The 3% is calculated on the amount the guest or resident pays for the booking, after any discount, including any extras booked with it. For a deposit, the fee is on the amount actually paid through Accez. For example, a SAR 200 booking paid online has a platform fee of SAR 6, deducted from the payout. If SAR 100 of that booking is refunded to the guest, the fee drops to SAR 3, because the platform fee follows the money you keep. All prices include VAT where it applies.
+<!-- src: website pricing page, decisions D-31 -->
 
 ## Is there a free trial?
-Yes. The Accez property management system has a free trial that lasts 14 days. The Free plan needs no credit card, so you can start without entering payment details. Questions about what happens at the end of the trial are best answered by the Accez team, so please contact them for details.
-<!-- src: D-07, WEB-087 -->
+There is no time-limited trial, because the Accez property management system is free to join with no plans to buy. You can sign up and start straight away, and a 3% platform fee applies to bookings paid through Accez.
+<!-- src: decisions D-31 -->
 
-## What is the Enterprise plan and how do I get it?
-The Enterprise plan of the Accez property management system is custom and priced to your needs; the pricing page offers a Contact Sales button. A property manager can also request it by selecting the features they want and adding an optional description. The Accez team reviews the request, replies with a quote, and activates the plan after approval. A quote leads to a Stripe checkout for the custom plan.
-<!-- src: PMS-039, DOC-043, WEB-092 -->
+## Is there an Enterprise plan? I manage a large portfolio.
+There is no Enterprise plan and no custom plan. Large portfolios and property management companies use the same pricing as everyone: free to join, no limits on properties or units, a 3% platform fee on bookings paid through Accez, and the optional channel manager add-on. To see how the Accez property management system fits a large portfolio, ask for a demo by sharing your details in the chat.
+<!-- src: website pricing page, decisions D-27, D-31 -->
 
-## How much do the plans cost?
-In the Accez property management system, the Free plan costs SAR 0 and needs no credit card. The current prices for the Basic and Professional plans are shown in the pricing section of the Accez website, and the Enterprise plan is priced to your needs, so you contact sales for a quote. Prices are in Saudi riyals (SAR). For a tailored recommendation, please contact the Accez team.
-<!-- src: WEB-085, WEB-092, decisions D-05 -->
+## How much does the Accez property management system cost?
+It is free to join, with no plans to buy and no limits on properties or units. It takes a 3% platform fee on every unit reservation and every service booking paid through Accez, and the optional channel manager add-on costs SAR 112.50 a month (USD 30). All prices include VAT where it applies and are in Saudi riyals (SAR). The 3% platform fee is separate from any payment processing fees that apply. Processing fees depend on the provider (Stripe or Tap), the payment method and the merchant agreement. The pricing is on https://www.accez.cloud/pricing/property-managers/.
+<!-- src: website pricing page and FAQ, decisions D-31 -->
 
-## How do I pay for a paid plan?
-In the Accez property management system, paid plans are bought through a Stripe Checkout page. If you close the checkout tab before paying, you land on the plan picker again at your next login and no pending subscription is left behind. If your card is declined, you stay on checkout and the success page does not appear.
-<!-- src: PMS-028, DOC-031, DOC-032 -->
-
-## Where can I see my current plan?
-In the Accez property management system, Settings, Subscription shows your current plan and status, the start and end date, the property and unit capacity of the plan, and the plan features grouped by category. Only the property manager (company) account sees the Subscription tab.
-<!-- src: PMS-045, PMS-071 -->
-
-## How can I see how much of my plan I have used?
-In the Accez property management system, a property manager on the Free plan sees used and limit progress on the dashboard for properties, tenants (residents), monthly check-ins and staff members, with a Limit reached label when a limit is hit.
-<!-- src: PMS-048, DOC-029 -->
-
-## Can I buy extra capacity on a paid plan?
-Yes. In the Accez property management system, when a paid plan reaches its property or unit limit, a window offers to buy extra capacity through a one-off Stripe Checkout payment, or to upgrade your plan. The extra allowance is credited after payment. For prices, please check the window in your account.
-<!-- src: PMS-047, DOC-037, DOC-036 -->
+## What is the channel manager add-on and how much does it cost?
+The channel manager add-on (RoomCloud) is optional. It syncs availability, rates and reservations with Airbnb, Booking.com and Expedia. It costs SAR 112.50 a month (USD 30), VAT included where it applies, is billed monthly and renews automatically until cancelled. It is priced as an add-on because RoomCloud sets its own charges. Reservations that come in through these channels carry no Accez platform fee, because those channels collect the payment.
+<!-- src: website pricing page and FAQ, decisions D-09, D-31 -->
 
 ## Which payment providers does the Accez property management system use?
 Payments in the Accez property management system run through Stripe and Tap Payments. For how payments work on your own setup, the Accez team can confirm.
@@ -139,11 +123,11 @@ In the Accez property management system, a property manager can open Billing, Pa
 <!-- src: PMS-058, DOC-092, DOC-094, DOC-096 -->
 
 ## What does the Billing page show?
-The Billing page in the Accez property management system has four tabs: Overview, Bank Details, Payouts and Transactions and Invoices. The Overview shows total revenue, current-month revenue, total invoices, total refunds and a 6-month revenue trend chart, each invoice in its own currency. These figures leave out your own Accez subscription invoices.
+The Billing page in the Accez property management system has four tabs: Overview, Bank Details, Payouts and Transactions and Invoices. The Overview shows total revenue, current-month revenue, total invoices, total refunds and a 6-month revenue trend chart, each invoice in its own currency. These figures leave out your own invoices from Accez.
 <!-- src: PMS-060, PMS-061, DOC-091 -->
 
 ## Can I see and download invoices and transactions?
-Yes. Transactions and Invoices in the Accez property management system lists subscription, reservation and service invoices with their status. You can download an invoice as a PDF, view it online, export to CSV and choose which columns to show. Reservations that a manager created already marked as paid are not listed there.
+Yes. Transactions and Invoices in the Accez property management system lists your reservation and service invoices with their status. You can download an invoice as a PDF, view it online, export to CSV and choose which columns to show. Reservations that a manager created already marked as paid are not listed there.
 <!-- src: PMS-062, DOC-091 -->
 
 ## What kinds of properties can I manage?
@@ -151,7 +135,7 @@ The Accez property management system handles rental properties and sale properti
 <!-- src: PMS-097, PMS-099, WEB-035 -->
 
 ## How do I add a property?
-In the Accez property management system, only the property manager (company account) sees the Add Rental Property and Add Sale Property buttons. You enter a name, number of units, number of floors and year built. Before you can add a property, your company profile must be complete and you need an active subscription. A new property starts as a Draft.
+In the Accez property management system, only the property manager (company account) sees the Add Rental Property and Add Sale Property buttons. You enter a name, number of units, number of floors and year built. Before you can add a property, your company profile must be complete. A new property starts as a Draft.
 <!-- src: PMS-098, PMS-100, PMS-101, PMS-117, DOC-034 -->
 
 ## What is the difference between a Draft and a Published property?
@@ -334,9 +318,9 @@ Yes. In the Accez property management system, the Reviews tab on a reservation s
 In the Accez property management system, a property manager requests a channel connection from the channel configuration page by entering the channel details. The request is reviewed by an Accez admin, and the manager is notified in the app and by email. A rejected request can be resubmitted. A channel's status shows as Connected, Pending, Failed or Not Connected.
 <!-- src: DOC-127, PMS-252 -->
 
-## How many channels can I use?
-The Professional plan of the Accez property management system includes configuration of up to 3 channels. Channel connections are requested by the property manager and reviewed by an Accez admin before they become connected. For anything beyond that, such as which channels you can connect, please contact the Accez team.
-<!-- src: D-09, WEB-091 -->
+## How many channels can I use? Does the channel manager cost extra?
+Channels connect through the optional channel manager add-on (RoomCloud), which syncs availability, rates and reservations with Airbnb, Booking.com and Expedia and costs SAR 112.50 a month (USD 30). It is not tied to any plan, because there are no plans. Channel connections are requested by the property manager and reviewed by an Accez admin before they become connected. For anything beyond that, such as which other channels you can connect, please contact the Accez team.
+<!-- src: D-09, D-31, website pricing page -->
 
 ## How do units map to channels?
 In the Accez property management system, a property manager can map each unit to one room in the channel manager (RoomCloud) on the Channel Mapping page, and can re-map it, disconnect it and sync it. Availability changes are pushed to the channel manager. A property needs a RoomCloud hotel ID, and the unit needs a rate ID to take bookings.
@@ -550,8 +534,8 @@ The property Work Orders page in the Accez property management system lists work
 In the Accez property management system, creating a work order notifies the property manager and sends a confirmation notification to the person who created it. These are in-app notifications that appear in the notification list and under the bell in the header.
 <!-- src: PMS-367 -->
 
-## Are work orders included in every plan?
-In the Accez property management system, work orders are included in the Basic, Professional and Enterprise plans. The Free plan also lets you use work orders, but only up to 10 per month. When you reach that monthly limit, the system asks you to upgrade.
+## Are work orders included? Is there a limit on work orders?
+In the Accez property management system, work orders are included for every property manager, with no monthly limit. There are no plans, so every property manager can use them. A work order is assigned to a staff member and tracked from request to done.
 <!-- src: PMS-366, D-05 -->
 
 ## How do I add a staff member?
@@ -570,8 +554,8 @@ In the Accez property management system, a staff member can always view a featur
 In the Accez property management system, staff members are limited to the staff dashboard, staff pages, their profile and settings. Other property manager pages send them back to the staff dashboard. Staff cannot open any Real Estate page, and lease, rent payment and owner payout menus are for the company account only.
 <!-- src: PMS-021, PMS-378, PMS-374 -->
 
-## Can I buy more staff seats?
-Yes. In the Accez property management system, the Staff page shows your plan with used and limit seats, or unlimited. When the limit is reached, the Add Staff button is disabled and an Add More Staff button lets the property manager buy extra seats through Stripe. For seat prices, please check the purchase screen in your account.
+## Is there a limit on staff? Do I need to buy staff seats?
+No. The Accez property management system has no plan limits, so there is no cap on staff and no staff seats to buy. A property manager adds staff from the Staff page and gives each person a role. For anything specific about staff roles, the Accez team can confirm.
 <!-- src: DOC-038, PMS-464, PMS-049 -->
 
 ## What is the staff schedule under Staff Timings?
@@ -587,7 +571,7 @@ In the Accez property management system, a staff member's Profile page is read-o
 <!-- src: PMS-472 -->
 
 ## How can I see how busy my staff are?
-The dashboard of the Accez property management system includes a Staff Members widget for the property manager. It shows the plan, used versus limit, total staff, allocated, idle, utilisation percentage and a breakdown by role. Allocated means assigned to an active service reservation or a pending or ongoing work order; idle means everyone else.
+The dashboard of the Accez property management system includes a Staff Members widget for the property manager. It shows total staff, allocated, idle, utilisation percentage and a breakdown by role. Allocated means assigned to an active service reservation or a pending or ongoing work order; idle means everyone else.
 <!-- src: PMS-474 -->
 
 ## How do I add a resident?
@@ -603,7 +587,7 @@ In the Accez property management system, a manager can edit a resident, includin
 <!-- src: PMS-332, PMS-333 -->
 
 ## Is there a limit on residents?
-On the Free plan of the Accez property management system, you can have up to 5 residents in total. If you try to add more, the system stops you and asks you to upgrade. For the resident limits on paid plans, please check the plan details in your account or contact the Accez team.
+No. The Accez property management system has no plan limits, so there is no cap on the number of residents. You can add as many residents as your properties need, whatever the size of your portfolio.
 <!-- src: D-05 -->
 
 ## How does the Inbox work?
@@ -663,7 +647,7 @@ No. Service businesses use 3eesh.life, a separate solution with its own partner 
 <!-- src: PMS-509, PMS-020 -->
 
 ## What does the property manager dashboard show?
-The dashboard of the Accez property management system gives a property manager an overview with cards for properties, tenants, monthly check-ins and services, plus work order status (pending, in progress, completed), recent reservations, check-in analytics, property performance, staff analytics and quick actions. On the Free plan the dashboard also shows how much of your plan limits you have used.
+The dashboard of the Accez property management system gives a property manager an overview with cards for properties, tenants, monthly check-ins and services, plus work order status (pending, in progress, completed), recent reservations, check-in analytics, property performance, staff analytics and quick actions.
 <!-- src: PMS-066, PMS-067, DOC-029 -->
 
 ## What reports and analytics are available?

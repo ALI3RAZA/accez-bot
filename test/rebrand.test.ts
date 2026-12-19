@@ -34,18 +34,16 @@ describe('3eesh.life rebrand: correct replies that must pass', () => {
     '3eesh.life is the booking platform and marketplace for service businesses, any business that takes appointments.',
     'Yes. If your salon takes appointments, it can list on 3eesh.life.',
     'Start at the 3eesh.life partner portal: https://partners.3eesh.life/sp/login',
-    '3eesh.life has two plans: Free at SAR 0 and Growth at SAR 185 per month.',
-    'Growth includes unlimited staff and services, promo codes, priority listing and basic analytics.',
-    'A fee applies only to a new client\'s first booking through the 3eesh.life marketplace. Direct bookings have no fee.',
-    'The Basic plan is SAR 40 per month and Professional is SAR 150 per month.',
-    'The Free property management plan includes 1 property, 5 units, 5 residents and 2 staff.',
+    '3eesh.life is free to join, with no monthly fee and no plans.',
+    'There is no Growth plan: every business gets the same 3eesh.life, with no limits on staff or services.',
+    'Accez property management is free to join, with no plans to buy and no limits on properties or units.',
     'Guests receive a check-in reminder email before arrival.',
     'Accez sends a check-in reminder before arrival.',
     'Booking confirmations go to the customer by email.',
-    'There is no Starter plan or Pro plan on 3eesh.life, only Free and Growth.',
-    '3eesh.life does not have a Starter plan. The plans are Free and Growth.',
+    'There is no Starter plan or Pro plan on 3eesh.life, and no other plans either.',
+    'There is no Free, Growth, Starter or Pro plan to choose.',
     '3eesh.life is a product of Cloud Valley LLC, a company registered in Saudi Arabia.',
-    'خطط 3eesh.life هي المجانية والنمو بسعر 185 ريال شهريًا.',
+    'الانضمام إلى 3eesh.life مجاني، بلا رسوم شهرية وبلا باقات.',
   ]
   for (const reply of good) it(`allows: ${reply}`, () => expect(bannedPhrase(reply)).toBeNull())
 })
@@ -65,20 +63,46 @@ describe('the brand name is not a number', () => {
   })
 })
 
-describe('published 3eesh.life fees (owner ruling D-30)', () => {
+describe('the 3% platform fee (owner ruling D-31, 19 Dec 2026)', () => {
   const ok = [
-    'Free costs SAR 0 with a 5% fee on a new client\'s first marketplace booking.',
-    'Growth is SAR 185 a month with a 3.5% fee on a new client\'s first marketplace booking. Direct bookings have no fee.',
-    'الخطة المجانية برسوم 5% على أول حجز لعميل جديد من السوق، وخطة النمو 3.5%.',
+    '3eesh.life takes a 3% platform fee on every booking a customer makes through 3eesh.life, whether the customer pays online or at the venue.',
+    'Accez property management takes a 3% platform fee on every unit reservation and every service booking paid through Accez.',
+    'Reservations from Airbnb, Booking.com or Expedia carry no Accez platform fee, because those channels collect the payment.',
+    'A SAR 200 booking paid online has a platform fee of SAR 6, deducted from the payout.',
+    'If SAR 100 is refunded, the fee drops to SAR 3.',
+    'The 3% platform fee is separate from any payment processing fees that apply. Processing fees depend on the provider (Stripe or Tap), the payment method and the merchant agreement.',
+    'The optional channel manager add-on costs SAR 112.50 a month (USD 30).',
+    'All prices include VAT where it applies.',
+    'There is no time-limited trial: both solutions are free to join.',
+    'تُحتسب رسوم منصة 3% على كل حجز يتم عبر 3eesh.life، سواء دفع العميل عبر الإنترنت أو في مقر نشاطك.',
+    'رسوم المنصة 3% منفصلة عن أي رسوم لمعالجة الدفع.',
   ]
   for (const r of ok) it(`allows: ${r}`, () => expect(bannedPhrase(r)).toBeNull())
   const bad = [
     'There is a 5% fee on every booking.',
     'Growth charges 3.5% commission.',
+    '3eesh.life takes a 3% commission.',
+    'نأخذ عمولة 3% على كل حجز.',
     'The fee is 10% on a new client\'s first booking.',
     'The Free plan fee is 15% on the first booking.',
-    'A 5% fee applies to all bookings, including the first.',
-    'رسوم 5% على كل حجز.',
+    'The fee applies only to a new client\'s first marketplace booking.',
+    'Direct bookings have no fee.',
+    'رسوم على أول حجز لعميل جديد فقط.',
+    'Free costs SAR 0 and Growth costs SAR 185 per month.',
+    'خطة النمو بسعر 185 ريال شهريًا.',
+    'The Basic plan is SAR 40 per month and Professional is SAR 150 per month.',
+    'The Free property management plan includes 1 property, 5 units, 5 residents and 2 staff.',
+    'You can have 10 work orders per month.',
+    'Upgrade to the Professional plan for more channels.',
+    'Growth includes unlimited staff and services, promo codes and priority listing.',
+    'The fee is 3% plus a 1% fee on venue payments.',
+    'The fee is capped at SAR 300.',
+    'Accez has a 14-day free trial.',
+    'The first 1,000 customers get a discount.',
+    'The bank fee is 3%.',
+    'Card processing is included in the 3%.',
+    'The 3% includes 15% VAT.',
+    'رسوم البنك 3%.',
   ]
   for (const r of bad) it(`rejects: ${r}`, () => expect(bannedPhrase(r)).not.toBeNull())
 })

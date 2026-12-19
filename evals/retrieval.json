@@ -15,7 +15,7 @@
   "audience": "pms",
   "expect": [
    "Is this for me",
-   "Property management Free plan",
+   "Is Accez property management free? What does it cost?",
    "I am a property owner, which side is for me"
   ]
  },
@@ -34,8 +34,8 @@
   "q": "Can I start for free without a credit card?",
   "audience": "pms",
   "expect": [
-   "Plans overview",
-   "Property management Free plan",
+   "Are there plans or tiers?",
+   "Is Accez property management free? What does it cost?",
    "What plans does the Accez property management system offer?"
   ]
  },
@@ -46,7 +46,7 @@
   "expect": [
    "Reservations and channel connections",
    "Which booking channels do you connect to? Do you support Airbnb, Booking.com or Expedia?",
-   "How many channels can I use?"
+   "How many channels can I use? Does the channel manager cost extra?"
   ]
  },
  {
@@ -130,8 +130,8 @@
   "q": "How much does the 3eesh.life Growth plan cost?",
   "audience": "provider",
   "expect": [
-   "What plans does 3eesh.life have?",
-   "3eesh.life plans and prices"
+   "What plans does 3eesh.life have? How much does 3eesh.life cost?",
+   "3eesh.life pricing"
   ]
  },
  {
@@ -332,8 +332,8 @@
   "q": "I hit my Free plan limit. What now?",
   "audience": "general",
   "expect": [
-   "What happens when I reach a Free plan limit?",
-   "Can I buy extra capacity on a paid plan?"
+   "Are there limits on properties, units, residents, staff, check-ins or work orders?",
+   "What are the limits and fees on the Free, Basic, Professional and Enterprise property management plans? What do the 3eesh.life Free, Growth, Starter or Pro plans cost?"
   ]
  },
  {

@@ -4,22 +4,22 @@ audience: general
 
 ## What is Accez
 
-Accez is one platform with two separate solutions for Saudi Arabia. Accez property management is for property managers, landlords, owners, hotels and serviced apartments and sales teams: reservations, leases and rent, work orders, owners and payouts, and sales. 3eesh.life is the booking platform and marketplace for service businesses, meaning businesses that take appointments. Each solution has its own accounts, plans and sign-in. Both work in English and Arabic.
+Accez is one platform with two separate solutions for Saudi Arabia. Accez property management is for property managers, landlords, owners, hotels and serviced apartments and sales teams: reservations, leases and rent, work orders, owners and payouts, and sales. 3eesh.life is the booking platform and marketplace for service businesses, meaning businesses that take appointments. Each solution has its own accounts and sign-in. Both are free to join, and both work in English and Arabic.
 <!-- src: owner, website home page and FAQ, decisions D-29 -->
 
 ## Who is Accez for
 
-Accez property management is for property managers, real estate companies, landlords and owners, vacation rentals, hotels and serviced apartments, and developers and agencies that sell units. Residents and guests of those properties use Accez for their stays, bookings and the services their property offers. Service businesses, meaning any business that takes appointments, use 3eesh.life, which is a separate solution with its own accounts and plans.
+Accez property management is for property managers, real estate companies, landlords and owners, vacation rentals, hotels and serviced apartments, and developers and agencies that sell units. Residents and guests of those properties use Accez for their stays, bookings and the services their property offers. Service businesses, meaning any business that takes appointments, use 3eesh.life, which is a separate solution with its own accounts.
 <!-- src: owner, WEB-015, WEB-016, WEB-018, website FAQ, decisions D-29 -->
 
 ## How do Accez property management and 3eesh.life relate?
 
-They are two separate solutions offered on one platform, both run by Cloud Valley LLC. Accez is the property management solution. 3eesh.life is the booking platform and marketplace for service businesses. They have separate accounts, separate plans and pricing, and separate sign-in. A 3eesh.life business account is completely separate from an Accez property manager account. If someone runs both kinds of business, the team can advise once the person shares their details in the chat.
+They are two separate solutions offered on one platform, both run by Cloud Valley LLC. Accez is the property management solution. 3eesh.life is the booking platform and marketplace for service businesses. They have separate accounts, separate sign-in and their own pricing pages, and neither has plans or tiers. A 3eesh.life business account is completely separate from an Accez property manager account. If someone runs both kinds of business, the team can advise once the person shares their details in the chat.
 <!-- src: website FAQ, pricing pages, decisions D-29 -->
 
 ## The property management side
 
-Accez property management covers reservations, work orders, owners and payouts, and sales and contracts, with rental and sale properties each having their own units. The property manager portal holds property, unit and room records, leases and tenancies, reservations and stays, work orders and maintenance, staff with schedules, resident and guest communication, a customer record, owner earnings statements and payout records, and billing for your own subscription. Which features you get depends on your plan.
+Accez property management covers reservations, work orders, owners and payouts, and sales and contracts, with rental and sale properties each having their own units. The property manager portal holds property, unit and room records, leases and tenancies, reservations and stays, work orders and maintenance, staff with schedules, resident and guest communication, a customer record, owner earnings statements and payout records, and billing. There are no plans or tiers, so every property manager gets the same system with no limits on properties or units.
 <!-- src: owner, WEB-001, WEB-041, WEB-035 -->
 
 ## The 3eesh.life side for service businesses
@@ -29,27 +29,27 @@ Accez property management covers reservations, work orders, owners and payouts, 
 
 ## Properties and units
 
-Accez handles both rental properties and sales properties, and each property has its own units. Each unit can have a detailed profile with amenities, photos and specifications, and Accez tracks unit status, lease terms and tenant information in one place. This is part of Accez property management. For detailed questions about properties and units, the Accez team can confirm the current plan details.
+Accez handles both rental properties and sales properties, and each property has its own units. Each unit can have a detailed profile with amenities, photos and specifications, and Accez tracks unit status, lease terms and tenant information in one place. This is part of Accez property management. There is no limit on the number of properties or units. For detailed questions about properties and units, the Accez team can confirm the details.
 <!-- src: owner, WEB-035, WEB-036 -->
 
 ## Reservations and channel connections
 
-Accez includes reservations as one of its property management areas. The property management system connects to online booking channels through RoomCloud, a channel manager built into the platform, so bookings from channels such as Airbnb, Booking.com and Expedia can be managed together. On the Professional plan, a property manager can connect up to 3 channels. For a channel that is not named here, or for how a specific connection works, the Accez team can confirm the details once the person shares their details in the chat.
-<!-- src: decisions D-09, WEB-001, WEB-028, website pricing page -->
+Accez includes reservations as one of its property management areas. The property management system connects to online booking channels through RoomCloud, a channel manager offered as an optional add-on, so availability, rates and reservations sync with Airbnb, Booking.com and Expedia and can be managed together. The channel manager add-on costs SAR 112.50 a month (USD 30), VAT included where it applies. For a channel that is not named here, or for how a specific connection works, the Accez team can confirm the details once the person shares their details in the chat.
+<!-- src: decisions D-09, D-31, WEB-001, WEB-028, website pricing page -->
 
 ## Work orders and maintenance
 
-Accez lets property managers track maintenance work orders from request to done. Progress can be tracked, and a complete history of property maintenance activity is kept. Work orders are part of Accez property management. The Free property management plan includes 10 work orders per month.
-<!-- src: WEB-032, WEB-033, decisions D-05 -->
+Accez lets property managers track maintenance work orders from request to done. Progress can be tracked, and a complete history of property maintenance activity is kept. Work orders are part of Accez property management, and there is no limit on the number of work orders.
+<!-- src: WEB-032, WEB-033, decisions D-31 -->
 
 ## Owners, statements and payouts
 
-Accez has an owners area for property managers who manage properties on behalf of owners. It covers owner earnings, statements and payouts, with a per-owner ledger and balances, owner statements, and payout tracking from pending to paid. Accez has a dedicated Owners page on its website. Which plan includes owner-facing access can vary, so for that question please ask the Accez team: they follow up once the person shares their details in the chat.
+Accez has an owners area for property managers who manage properties on behalf of owners. It covers owner earnings, statements and payouts, with a per-owner ledger and balances, owner statements, and payout tracking from pending to paid. Accez has a dedicated Owners page on its website. How owner-facing access works for a particular setup is best confirmed by the Accez team: they follow up once the person shares their details in the chat.
 <!-- src: WEB-050, WEB-052, DOC-327 -->
 
 ## Hotels and serviced apartments
 
-Accez has a Hotels and serviced apartments area with its own page on the Accez website. It supports defining room types and assigning units, with rates per type, offering extras at booking and approving them in a queue, and setting guest policies with check-in and check-out. For questions about channel connections for hotels or which plan includes this area, the Accez team follows up once the person shares their details in the chat.
+Accez has a Hotels and serviced apartments area with its own page on the Accez website. It supports defining room types and assigning units, with rates per type, offering extras at booking and approving them in a queue, and setting guest policies with check-in and check-out. For questions about channel connections for hotels, the Accez team follows up once the person shares their details in the chat.
 <!-- src: WEB-027, WEB-029 -->
 
 ## Sales, projects and contracts
@@ -59,7 +59,7 @@ Accez includes a sales area for developers and agencies. It offers a lead-to-han
 
 ## Communication with tenants and residents
 
-Accez offers a central inbox for tenant communication. Property managers can send announcements, respond to inquiries and keep conversation history, and automated messaging can keep tenants informed about updates. Which communication features are included depends on the plan, and the Accez team can confirm the details.
+Accez offers a central inbox for tenant communication. Property managers can send announcements, respond to inquiries and keep conversation history, and automated messaging can keep tenants informed about updates. For details on a specific communication feature, the Accez team can confirm.
 <!-- src: WEB-039 -->
 
 ## How customers find and book service businesses on 3eesh.life
@@ -72,45 +72,65 @@ Customers find service businesses on the 3eesh.life marketplace at https://3eesh
 Accez is software. For property managers it is operations software for your business, so you operate your properties with it and Accez does not operate them with you. Accez does not own, lease, manage or maintain properties and is not a broker or letting agent. On 3eesh.life, the marketplace lists the business and takes the booking but does not perform the service, set prices or employ the business or its staff.
 <!-- src: WEB-147, WEB-148, WEB-077 -->
 
-## Plans overview
+## Are there plans or tiers?
 
-Each solution has its own plans. Accez property management plans are Free, Basic, Professional and Enterprise. 3eesh.life plans are Free and Growth. 3eesh.life plans are separate from Accez property management plans. Property managers can start on the Free plan, and no credit card is required for it. Enterprise is for large portfolios and property management companies and is priced to the customer's needs through the sales team.
-<!-- src: website pricing pages, decisions D-05, D-29 -->
+No. Accez property management and 3eesh.life are both free to join and have no plans or tiers: there is no Free, Growth, Basic, Professional or Enterprise plan to choose. There are no plan restrictions or caps, so there are no limits on properties, units, residents, staff, services, check-ins or work orders. Both solutions charge a 3% platform fee on bookings, as set out on each pricing page. 3eesh.life has no monthly fee. Accez property management has no plans to buy; its only optional extra is the channel manager add-on.
+<!-- src: website pricing pages, decisions D-31 -->
 
-## Property management Free plan
+## Is Accez property management free? What does it cost?
 
-The Free property management plan lets you try Accez with a single property and costs SAR 0. It includes 1 property, 5 units, 5 residents, 10 check-ins per month, 10 work orders per month and 2 staff, with a basic dashboard and property management. Premium support is not included. No credit card is required for the Free plan. A standard platform fee applies on the Free plan.
-<!-- src: decisions D-05, decisions D-06, decisions D-01, WEB-085, WEB-087, website pricing page -->
+Accez property management is free to join, with no plans to buy and no limits on properties, units, residents, staff, check-ins or work orders. It takes a 3% platform fee on every unit reservation and every service booking paid through Accez. Reservations that come in from Airbnb, Booking.com or Expedia through the channel manager carry no Accez platform fee, because those channels collect the payment. The optional channel manager add-on costs SAR 112.50 a month (USD 30). All prices include VAT where it applies. Pricing is on https://www.accez.cloud/pricing/property-managers/.
+<!-- src: website pricing page, decisions D-31 -->
 
-## Property management Basic plan
+## Pricing for large portfolios
 
-The Basic property management plan costs SAR 40 per month and is for independent landlords getting started. It covers 3 properties, each with unlimited units, and includes property management and work orders management. For anything beyond what the pricing page lists, the Accez team can confirm.
-<!-- src: website pricing page and FAQ, decisions D-29 -->
+There is no Enterprise plan and no separate price for large portfolios. Large portfolios and property management companies use the same pricing as everyone: free to join, a 3% platform fee on bookings paid through Accez, no limits on properties or units, and the optional channel manager add-on. To see how Accez fits a large portfolio, ask for a demo: share your details in the chat and the team will arrange it.
+<!-- src: website pricing page, decisions D-27, D-31 -->
 
-## Professional plan and Enterprise plan
+## 3eesh.life pricing
 
-The Professional property management plan costs SAR 150 per month and is for growing property managers. It includes everything in Basic, covers 10 properties, each with unlimited units, and connects up to 3 channels. The Enterprise plan is for large portfolios and property management companies: it includes everything in Professional plus priority support, and its price is tailored to the customer through the Contact Sales option on the Accez website.
-<!-- src: website pricing page and FAQ, decisions D-09, D-29 -->
-
-## 3eesh.life plans and prices
-
-3eesh.life has two plans: Free at SAR 0, with a 5% fee on a new client's first marketplace booking, and Growth at SAR 185 per month, with a 3.5% fee on a new client's first marketplace booking. Free includes a public listing on the 3eesh.life marketplace, online booking and calendar, and ratings and reviews. Growth includes everything in Free plus unlimited staff and services, promo codes, priority listing in the marketplace and basic analytics. On both plans, direct bookings have no fee, the fee applies only to a new client's first booking through the 3eesh.life marketplace, and card processing through Stripe or Tap is charged separately. The plans are on https://www.accez.cloud/pricing/3eesh-life/.
-<!-- src: website pricing page, decisions D-29 -->
+3eesh.life is free to join, with no monthly fee and no plans. It takes a 3% platform fee on every booking a customer makes through 3eesh.life, on the marketplace or on the business's own 3eesh.life booking page, whether the customer pays online or at the venue. Bookings the business adds itself, for example a phone or walk in booking entered in the calendar, carry no platform fee, unless the customer pays for it through the platform, in which case the 3% applies. There are no staff or service limits. The 3% platform fee is separate from any payment processing fees that apply. Processing fees depend on the provider (Stripe or Tap), the payment method and the merchant agreement. Pricing is on https://www.accez.cloud/pricing/3eesh-life/.
+<!-- src: website pricing page, decisions D-31 -->
 
 ## How much does Accez cost
 
-Each solution has its own pricing, and both have a Free plan. Accez property management: Free, Basic at SAR 40 per month, Professional at SAR 150 per month, and Enterprise priced to the customer. 3eesh.life for service businesses: Free, and Growth at SAR 185 per month. Prices are in Saudi riyals (SAR). For a quote or detailed question, the team follows up once the person shares their details in the chat.
-<!-- src: website pricing pages and FAQ, decisions D-29 -->
+Both solutions are free to join, with no plans or tiers and no limits, and both charge a 3% platform fee on bookings. Accez property management: no plans to buy, a 3% platform fee on every unit reservation and every service booking paid through Accez, and an optional channel manager add-on at SAR 112.50 a month (USD 30). 3eesh.life for service businesses: no monthly fee, and a 3% platform fee on every booking a customer makes through 3eesh.life. All prices include VAT where it applies and are in Saudi riyals (SAR). The 3% platform fee is separate from any payment processing fees that apply. Processing fees depend on the provider (Stripe or Tap), the payment method and the merchant agreement. For a large portfolio, the team can show how it fits in a demo once the person shares their details in the chat.
+<!-- src: website pricing pages and FAQ, decisions D-31 -->
 
-## Free trial
+## Is there a free trial?
 
-Accez offers a 14-day free trial. Details of how the trial starts and exactly what it includes are best confirmed with the Accez team, who follow up once the person shares their details in the chat.
-<!-- src: decisions D-07 -->
+There is no time-limited trial, because there is nothing to buy first: Accez property management and 3eesh.life are both free to join, so you can sign up and start straight away. A 3% platform fee applies to bookings, as set out on the pricing pages.
+<!-- src: decisions D-31 -->
 
 ## Platform fees
 
-On the Accez property management Free plan, a standard platform fee applies; its amount is not stated here and is set out in your account. On 3eesh.life, the fee applies only to a new client's first booking through the 3eesh.life marketplace: 5% on the Free plan and 3.5% on the Growth plan. Direct bookings on 3eesh.life have no fee.
-<!-- src: decisions D-01, D-18, D-29, D-30, website pricing page -->
+Both solutions charge a 3% platform fee per booking. On 3eesh.life it applies to every booking a customer makes through 3eesh.life, on the marketplace or on the business's own 3eesh.life booking page, whether the customer pays online or at the venue; bookings the business adds itself carry no platform fee unless the customer pays for them through the platform. On Accez property management it applies to every unit reservation and every service booking paid through Accez; reservations from Airbnb, Booking.com or Expedia carry no Accez platform fee, because those channels collect the payment, and reservations staff enter themselves carry the fee only when paid through Accez. The 3% platform fee is separate from any payment processing fees that apply. Processing fees depend on the provider (Stripe or Tap), the payment method and the merchant agreement.
+<!-- src: website pricing pages, decisions D-31 -->
+
+## What is the 3% platform fee calculated on? Can you give an example?
+
+The 3% is calculated on the amount the customer pays for the booking, after any discount, including any extras booked with it. On 3eesh.life, tips are excluded and pass to the business in full. For example, a SAR 200 booking paid online has a platform fee of SAR 6, deducted from the payout. On 3eesh.life, the same SAR 200 booking paid at the venue has a platform fee of SAR 6, billed to the business later.
+<!-- src: website pricing pages, decisions D-31 -->
+
+## How is the platform fee collected?
+
+When a booking is paid online through the platform, the 3% platform fee is deducted from the payout. On 3eesh.life, when the customer pays at the venue, the fee is billed to the business later: the business keeps a card or bank account on file, or signs an agreement to be invoiced. When the business adds the card or bank account for this, it authorises 3eesh.life to charge it for these fees. Unpaid fees remain payable, including after the account is closed.
+<!-- src: website pricing pages, 3eesh.life Terms, decisions D-31 -->
+
+## What happens to the platform fee when a booking is refunded, cancelled or a no show?
+
+The platform fee follows the money the business keeps. If the customer gets a full refund, the platform fee on that booking is reversed in full. If the customer gets a partial refund, the platform fee is reduced in proportion: for example, on a SAR 200 booking with SAR 100 refunded to the customer, the fee drops from SAR 6 to SAR 3. If a booking is cancelled or is a no show and the business keeps nothing, there is no platform fee. If the business keeps a deposit or a cancellation or no show charge, the fee is 3% of the amount kept. Card processing fees on refunds follow the payment processor's own rules.
+<!-- src: website pricing pages and refund policies, decisions D-31 -->
+
+## Do the prices include VAT?
+
+Yes. All Accez and 3eesh.life prices, the 3% platform fee and the property management channel manager add-on, include VAT where it applies.
+<!-- src: website pricing pages, decisions D-31 -->
+
+## Is card processing included in the 3% platform fee?
+
+No. The 3% platform fee is separate from any payment processing fees that apply. Processing fees depend on the provider (Stripe or Tap), the payment method and the merchant agreement. Accez and 3eesh.life work with Stripe and Tap Payments.
+<!-- src: website pricing pages, decisions D-10, D-31 -->
 
 ## Payments and payment gateways
 
@@ -154,7 +174,7 @@ Each solution has its own Refund Policy on the Accez website: for property manag
 
 ## Request a demo or talk to sales
 
-A demo or a sales conversation is arranged by sharing your details: the assistant can take your name, email, mobile and role in this chat, and the team follows up. The website describes the demo as a walkthrough with the Accez team in Riyadh. Enterprise customers can also use the Contact Sales option.
+A demo or a sales conversation is arranged by sharing your details: the assistant can take your name, email, mobile and role in this chat, and the team follows up. The website describes the demo as a walkthrough with the Accez team in Riyadh. There is no Enterprise plan: large portfolios ask for a demo the same way.
 <!-- src: WEB-110, WEB-112, WEB-092 -->
 
 ## Who do I contact when something breaks or I need help?
@@ -185,7 +205,7 @@ Accez Assistant is an automated assistant, not a person. It answers questions ab
 
 ## Who are you? What are you? Are you a bot or a person?
 
-This is the automated assistant on the Accez website: Accez Assistant, or 3eesh.life Assistant on the website's 3eesh.life pages. It answers questions about Accez property management and about 3eesh.life, the booking platform for service businesses: features, plans and prices, and how to get started. It is not a person, and when it cannot help it can pass your details to the team.
+This is the automated assistant on the Accez website: Accez Assistant, or 3eesh.life Assistant on the website's 3eesh.life pages. It answers questions about Accez property management and about 3eesh.life, the booking platform for service businesses: features, pricing, and how to get started. It is not a person, and when it cannot help it can pass your details to the team.
 <!-- src: WEB-113, decisions D-29 -->
 
 ## Is this for me
@@ -195,12 +215,12 @@ Pick the line that fits you. If you manage properties, units, leases, reservatio
 
 ## Is Accez for hotels and serviced apartments
 
-Yes, Accez has a Hotels and serviced apartments area for property operators, with room types, rates, guest policies and check-in and check-out. Accez also serves residential communities, vacation rentals, commercial properties and owner portfolios. Whether a specific plan or a specific channel connection fits a hotel is best confirmed by the Accez team, who follow up once the person shares their details in the chat.
+Yes, Accez has a Hotels and serviced apartments area for property operators, with room types, rates, guest policies and check-in and check-out. Accez also serves residential communities, vacation rentals, commercial properties and owner portfolios. Whether a specific channel connection fits a hotel is best confirmed by the Accez team, who follow up once the person shares their details in the chat.
 <!-- src: WEB-016, WEB-027, WEB-029 -->
 
 ## I am a property owner, which side is for me
 
-Accez has an owners area where owner earnings, statements and payouts are tracked, and the property manager portal is where properties are run. If you own one property and manage it yourself, you are the property manager and can start on the Free plan. If you own property that a manager runs for you, ask the manager about owner access, or contact the Accez team through the website.
+Accez has an owners area where owner earnings, statements and payouts are tracked, and the property manager portal is where properties are run. If you own one property and manage it yourself, you are the property manager and can sign up free. If you own property that a manager runs for you, ask the manager about owner access, or contact the Accez team through the website.
 <!-- src: WEB-050, WEB-052, WEB-085, DOC-327 -->
 
 ## I am a guest or customer
