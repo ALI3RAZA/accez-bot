@@ -555,7 +555,7 @@ In the Accez property management system, staff members are limited to the staff 
 <!-- src: PMS-021, PMS-378, PMS-374 -->
 
 ## Is there a limit on staff? Do I need to buy staff seats?
-No. The Accez property management system has no plan limits, so there is no cap on staff and no staff seats to buy. A property manager adds staff from the Staff page and gives each person a role. For anything specific about staff roles, the Accez team can confirm.
+No. The Accez property management system has no plans and no limits, so there is no cap on staff and nothing extra to buy for more staff. A property manager adds staff from the Staff page and gives each person a role. For anything specific about staff roles, the Accez team can confirm.
 <!-- src: DOC-038, PMS-464, PMS-049 -->
 
 ## What is the staff schedule under Staff Timings?

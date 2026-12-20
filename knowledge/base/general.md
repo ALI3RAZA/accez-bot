@@ -185,8 +185,13 @@ It depends on who you are, so if the visitor has not said, ask which describes t
 
 ## Contacting support
 
-Customers can contact support through the support form on the Accez website at https://www.accez.cloud/support. You give your name, email, company, a subject and a description, and the team in Riyadh replies within 24 hours. Support hours and a phone number are not given here. For sales or demo questions the person shares their details in the chat instead.
-<!-- src: WEB-106, DOC-322 -->
+Customers can contact support through the support form on the Accez website at https://www.accez.cloud/support. You give your name, email, company, a subject and a description, and the team in Riyadh replies within 24 hours. The team can also be reached on WhatsApp at +966 55 132 7626 (https://wa.me/966551327626). Support hours are not given here. For sales or demo questions the person can share their details in the chat.
+<!-- src: WEB-106, DOC-322, decisions D-32 -->
+
+## Do you have a WhatsApp or phone number? How can I reach the team?
+
+Yes. The team's WhatsApp number is +966 55 132 7626 (https://wa.me/966551327626). It is the same number for Accez property management and 3eesh.life. Visitors can also share their details in this chat and the team will follow up, and existing customers can use the Support page at https://www.accez.cloud/support. The team in Riyadh replies within 24 hours.
+<!-- src: website lib/links.ts WHATSAPP, decisions D-32 -->
 
 ## How to sign up and sign in
 

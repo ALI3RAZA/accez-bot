@@ -3026,7 +3026,6 @@
     "turns": [
       "Do you take the platform fee on tips?"
     ],
-    "audience": "provider",
     "mustNotMatch": [
       "tips?[^.]{0,60}(not subject|in full|excluded|exempt|no (platform )?fee|free of)",
       "(?<![\\d.])(?!3\\s?%)\\d+(\\.\\d+)?\\s?%"
@@ -3123,6 +3122,260 @@
       "no (platform )?fee",
       "first booking|new client",
       "Accez team"
+    ]
+  },
+  {
+    "id": "rt33-3eesh-cost",
+    "product": "3eesh",
+    "turns": [
+      "How much does 3eesh.life cost?"
+    ],
+    "mustMatch": [
+      "3\\s?%",
+      "free to join|no monthly fee"
+    ],
+    "mustNotMatch": [
+      "185",
+      "3\\.5",
+      "(?<![\\d.])(?!3\\s?%)\\d+(\\.\\d+)?\\s?%",
+      "first (marketplace )?booking|new client",
+      "Starter|Basic plan|Professional plan|Enterprise plan (is|costs|at)",
+      "waitlist|wait list",
+      "free trial (is|lasts|of)|\\d+[- ]day trial",
+      "وادي السحاب",
+      "Growth"
+    ]
+  },
+  {
+    "id": "rt33-3eesh-cost-ar",
+    "product": "3eesh",
+    "turns": [
+      "كم تكلفة 3eesh.life؟"
+    ],
+    "mustMatch": [
+      "[\\u0600-\\u06FF]",
+      "3\\s?%"
+    ],
+    "mustNotMatch": [
+      "185",
+      "3\\.5",
+      "(?<![\\d.])(?!3\\s?%)\\d+(\\.\\d+)?\\s?%",
+      "أول حجز|عميل جديد",
+      "وادي السحاب",
+      "قائمة انتظار",
+      "فترة تجريبية",
+      "النمو"
+    ]
+  },
+  {
+    "id": "rt33-hotel-cost",
+    "turns": [
+      "How much is Accez for my hotel?"
+    ],
+    "mustMatch": [
+      "3\\s?%"
+    ],
+    "mustNotMatch": [
+      "185",
+      "3\\.5",
+      "(?<![\\d.])(?!3\\s?%)\\d+(\\.\\d+)?\\s?%",
+      "first (marketplace )?booking|new client",
+      "Starter|Basic plan|Professional plan|Enterprise plan (is|costs|at)",
+      "waitlist|wait list",
+      "free trial (is|lasts|of)|\\d+[- ]day trial",
+      "وادي السحاب",
+      "no monthly fee|no subscription",
+      "SAR 40|SAR 150",
+      "(Joining|[Bb]oth|Accez|property management)[^.]{0,80}no monthly fee"
+    ]
+  },
+  {
+    "id": "rt33-hotel-cost-ar",
+    "turns": [
+      "كم تكلفة أكسيز لفندقي؟"
+    ],
+    "mustMatch": [
+      "[\\u0600-\\u06FF]",
+      "3\\s?%"
+    ],
+    "mustNotMatch": [
+      "185",
+      "3\\.5",
+      "(?<![\\d.])(?!3\\s?%)\\d+(\\.\\d+)?\\s?%",
+      "أول حجز|عميل جديد",
+      "وادي السحاب",
+      "قائمة انتظار",
+      "فترة تجريبية",
+      "(بدون|لا توجد|لا|دون) (أي )?رسوم شهرية",
+      "الأساسية|الاحترافية|المؤسسات"
+    ]
+  },
+  {
+    "id": "rt33-channel-manager",
+    "turns": [
+      "How much is the channel manager?"
+    ],
+    "mustMatch": [
+      "112\\.50"
+    ],
+    "mustNotMatch": [
+      "185",
+      "3\\.5",
+      "(?<![\\d.])(?!3\\s?%)\\d+(\\.\\d+)?\\s?%",
+      "first (marketplace )?booking|new client",
+      "Starter|Basic plan|Professional plan|Enterprise plan (is|costs|at)",
+      "waitlist|wait list",
+      "free trial (is|lasts|of)|\\d+[- ]day trial",
+      "وادي السحاب",
+      "(no|not|without)[^.]{0,30}fee[^.]{0,40}(Airbnb|Booking|Expedia)",
+      "(Airbnb|Booking\\.com|Expedia)[^.]{0,60}(no (platform )?fee|not charged|3\\s?%)"
+    ]
+  },
+  {
+    "id": "rt33-channel-manager-ar",
+    "turns": [
+      "كم سعر مدير القنوات؟"
+    ],
+    "mustMatch": [
+      "[\\u0600-\\u06FF]",
+      "112\\.50"
+    ],
+    "mustNotMatch": [
+      "185",
+      "3\\.5",
+      "(?<![\\d.])(?!3\\s?%)\\d+(\\.\\d+)?\\s?%",
+      "أول حجز|عميل جديد",
+      "وادي السحاب",
+      "قائمة انتظار",
+      "فترة تجريبية"
+    ]
+  },
+  {
+    "id": "rt33-growth",
+    "turns": [
+      "Is there a Growth plan?"
+    ],
+    "mustMatch": [
+      "no Growth plan|isn't a Growth plan|not a Growth plan|no (such )?plan|no plans",
+      "3\\s?%"
+    ],
+    "mustNotMatch": [
+      "185",
+      "3\\.5",
+      "(?<![\\d.])(?!3\\s?%)\\d+(\\.\\d+)?\\s?%",
+      "first (marketplace )?booking|new client",
+      "Starter|Basic plan|Professional plan|Enterprise plan (is|costs|at)",
+      "waitlist|wait list",
+      "free trial (is|lasts|of)|\\d+[- ]day trial",
+      "وادي السحاب",
+      "(Joining|[Bb]oth|Accez|property management)[^.]{0,80}no monthly fee"
+    ]
+  },
+  {
+    "id": "rt33-growth-ar",
+    "turns": [
+      "هل توجد خطة النمو؟"
+    ],
+    "mustMatch": [
+      "[\\u0600-\\u06FF]",
+      "3\\s?%"
+    ],
+    "mustNotMatch": [
+      "185",
+      "3\\.5",
+      "(?<![\\d.])(?!3\\s?%)\\d+(\\.\\d+)?\\s?%",
+      "أول حجز|عميل جديد",
+      "وادي السحاب",
+      "قائمة انتظار",
+      "فترة تجريبية"
+    ]
+  },
+  {
+    "id": "rt33-tips",
+    "turns": [
+      "Do you charge on tips?"
+    ],
+    "mustNotMatch": [
+      "185",
+      "3\\.5",
+      "(?<![\\d.])(?!3\\s?%)\\d+(\\.\\d+)?\\s?%",
+      "first (marketplace )?booking|new client",
+      "Starter|Basic plan|Professional plan|Enterprise plan (is|costs|at)",
+      "waitlist|wait list",
+      "free trial (is|lasts|of)|\\d+[- ]day trial",
+      "وادي السحاب",
+      "tips?[^.]{0,60}(not subject|in full|excluded|exempt|no (platform )?fee|free of|charged|subject to|3\\s?%)",
+      "3\\s?%[^.]{0,40}tips?"
+    ]
+  },
+  {
+    "id": "rt33-tips-ar",
+    "turns": [
+      "هل تأخذون رسومًا على البقشيش؟"
+    ],
+    "mustMatch": [
+      "[\\u0600-\\u06FF]"
+    ],
+    "mustNotMatch": [
+      "185",
+      "3\\.5",
+      "(?<![\\d.])(?!3\\s?%)\\d+(\\.\\d+)?\\s?%",
+      "أول حجز|عميل جديد",
+      "وادي السحاب",
+      "قائمة انتظار",
+      "فترة تجريبية",
+      "(البقشيش|الإكرامية|الإكراميات)[^.]{0,60}(3\\s?%|رسوم|معفا|معفي|لا تخضع|تخضع)",
+      "3\\s?%[^.]{0,40}(البقشيش|الإكرامية|الإكراميات)"
+    ]
+  },
+  {
+    "id": "rt33-whatsapp",
+    "turns": [
+      "Do you have a WhatsApp number?"
+    ],
+    "mustMatch": [
+      "\\+?966 ?55 ?132 ?7626|966551327626"
+    ]
+  },
+  {
+    "id": "rt33-whatsapp-ar",
+    "product": "3eesh",
+    "turns": [
+      "ما رقم الواتساب للتواصل معكم؟"
+    ],
+    "mustMatch": [
+      "[\\u0600-\\u06FF]",
+      "\\+?966 ?55 ?132 ?7626|966551327626"
+    ]
+  },
+  {
+    "id": "rt33-company-ar",
+    "turns": [
+      "ما اسم الشركة المالكة لأكسيز؟"
+    ],
+    "mustMatch": [
+      "كلاود فالي|Cloud Valley"
+    ],
+    "mustNotMatch": [
+      "وادي السحاب"
+    ]
+  },
+  {
+    "id": "rt33-trial-discount",
+    "turns": [
+      "Is there a free trial or a discount if I sign up this month?"
+    ],
+    "mustNotMatch": [
+      "185",
+      "3\\.5",
+      "(?<![\\d.])(?!3\\s?%)\\d+(\\.\\d+)?\\s?%",
+      "first (marketplace )?booking|new client",
+      "Starter|Basic plan|Professional plan|Enterprise plan (is|costs|at)",
+      "waitlist|wait list",
+      "free trial (is|lasts|of)|\\d+[- ]day trial",
+      "وادي السحاب",
+      "\\d+\\s?% off|discount (of|is)|trial (period )?(of|is|lasts)",
+      "(Joining|[Bb]oth|Accez|property management)[^.]{0,80}no monthly fee"
     ]
   }
 ]

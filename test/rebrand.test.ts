@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bannedPhrase, endsWithRoleQuestion, ungroundedNumbers } from '../src/guard.js'
+import { bannedPhrase, endsWithRoleQuestion, monthlyFeeMisused, ungroundedNumbers } from '../src/guard.js'
 import { TEXT, everyVariant, teamFor3eesh, textFor } from '../src/prompts.js'
 
 // Owner ruling D-29 (8 December 2026): the service provider solution is now 3eesh.life.
@@ -142,5 +142,24 @@ describe('3eesh.life pages speak for 3eesh.life', () => {
   })
   it('lead offers are recognised in both wordings', () => {
     expect(everyVariant('handoff')).toEqual(expect.arrayContaining([TEXT.en.handoff, textFor('en', '3eesh').handoff, textFor('ar', '3eesh').handoff]))
+  })
+})
+
+describe('"no monthly fee" only about 3eesh.life (owner sheet D-32, 20 Dec 2026)', () => {
+  it('rejects it about property management or both solutions', () => {
+    for (const bad of [
+      'Joining is free with no monthly fee, and a 3% platform fee applies to bookings.',
+      'Accez property management is free to join with no monthly fee.',
+      'Both Accez and 3eesh.life are free to join, with no monthly fee.',
+      'نظام أكسيز لإدارة العقارات مجاني وبلا رسوم شهرية.',
+    ]) expect(monthlyFeeMisused(bad), bad).toBe(true)
+  })
+  it('allows it about 3eesh.life, and "no plans to buy" about property management', () => {
+    for (const ok of [
+      '3eesh.life is free to join with no monthly fee, and it has no plans or tiers.',
+      'منصة 3eesh.life مجانية الانضمام وبلا رسوم شهرية وبلا باقات.',
+      'Accez property management is free to join, with no plans to buy. 3eesh.life has no monthly fee.',
+      'The channel manager add-on costs SAR 112.50 a month.',
+    ]) expect(monthlyFeeMisused(ok), ok).toBe(false)
   })
 })
