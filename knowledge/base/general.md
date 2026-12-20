@@ -99,7 +99,7 @@ Both solutions are free to join, with no plans or tiers and no limits, and both 
 
 ## Is there a free trial?
 
-There is no time-limited trial, because there is nothing to buy first: Accez property management and 3eesh.life are both free to join, so you can sign up and start straight away. A 3% platform fee applies to bookings, as set out on the pricing pages.
+Accez property management and 3eesh.life are both free to join, so you can sign up and start straight away. A 3% platform fee applies to bookings, as set out on the pricing pages.
 <!-- src: decisions D-31 -->
 
 ## Platform fees
@@ -109,7 +109,7 @@ Both solutions charge a 3% platform fee per booking. The 3% is the same for ever
 
 ## What is the 3% platform fee calculated on? Can you give an example?
 
-The 3% is calculated on the amount the customer pays for the booking, after any discount, including any extras booked with it. For example, a SAR 200 booking paid online has a platform fee of SAR 6, deducted from the payout. On 3eesh.life, the same SAR 200 booking paid at the venue has a platform fee of SAR 6, billed to the business later.
+The 3% is calculated on the amount the customer pays for the booking, including any extras booked with it. For example, a SAR 200 booking paid online has a platform fee of SAR 6, deducted from the payout. On 3eesh.life, the same SAR 200 booking paid at the venue has a platform fee of SAR 6, billed to the business later.
 <!-- src: website pricing pages, decisions D-31, owner ruling 20 Dec 2026 -->
 
 ## How is the platform fee collected?

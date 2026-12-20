@@ -79,7 +79,7 @@ describe('the 3% platform fee (owner ruling D-31, 19 Dec 2026)', () => {
     'The 3% platform fee is separate from any payment processing fees that apply. Processing fees depend on the provider (Stripe or Tap), the payment method and the merchant agreement.',
     'The optional channel manager add-on costs SAR 112.50 a month (USD 30).',
     'All prices include VAT where it applies.',
-    'There is no time-limited trial: both solutions are free to join.',
+    'Both solutions are free to join, so you can sign up and start straight away.',
     'تُحتسب رسوم منصة 3% على كل حجز يتم عبر 3eesh.life، سواء دفع العميل عبر الإنترنت أو في مقر نشاطك.',
     'رسوم المنصة 3% منفصلة عن أي رسوم لمعالجة الدفع.',
   ]
@@ -161,5 +161,27 @@ describe('"no monthly fee" only about 3eesh.life (owner sheet D-32, 20 Dec 2026)
       'Accez property management is free to join, with no plans to buy. 3eesh.life has no monthly fee.',
       'The channel manager add-on costs SAR 112.50 a month.',
     ]) expect(monthlyFeeMisused(ok), ok).toBe(false)
+  })
+})
+
+describe('no trial or discount talk, not even a denial (owner sheet D-32, 20 Dec 2026)', () => {
+  it('rejects trial and discount statements about our pricing', () => {
+    for (const bad of [
+      'There is no time-limited trial, because both are free to join.',
+      'There is no free trial and no discount.',
+      'Accez does not offer discounts on the platform fee.',
+      'You can start a free trial today.',
+      'There is no discount for paying yearly.',
+      'لا توجد فترة تجريبية لأن الانضمام مجاني.',
+      'لا توجد خصومات على رسوم المنصة.',
+    ]) expect(bannedPhrase(bad), bad).not.toBeNull()
+  })
+  it('keeps promo codes and loyalty answers, and the free-to-join answer', () => {
+    for (const ok of [
+      'Both are free to join, so you can sign up and start straight away.',
+      'Promo codes are discount codes a 3eesh.life business can give its clients.',
+      'Customers can redeem their points at checkout for a discount.',
+      'منصة 3eesh.life مجانية الانضمام، ويمكنك التسجيل والبدء مباشرة.',
+    ]) expect(bannedPhrase(ok), ok).toBeNull()
   })
 })

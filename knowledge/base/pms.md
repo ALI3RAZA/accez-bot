@@ -91,11 +91,11 @@ Accez property management takes a 3% platform fee on every unit reservation and 
 <!-- src: website pricing page and FAQ, decisions D-31, owner ruling 20 Dec 2026 -->
 
 ## What is the Accez platform fee calculated on? What about deposits?
-The 3% is calculated on the amount the guest or resident pays for the booking, after any discount, including any extras booked with it. For a deposit, the fee is on the amount actually paid through Accez. For example, a SAR 200 booking paid online has a platform fee of SAR 6, deducted from the payout. If SAR 100 of that booking is refunded to the guest, the fee drops to SAR 3, because the platform fee follows the money you keep. All prices include VAT where it applies.
+The 3% is calculated on the amount the guest or resident pays for the booking, including any extras booked with it. For a deposit, the fee is on the amount actually paid through Accez. For example, a SAR 200 booking paid online has a platform fee of SAR 6, deducted from the payout. If SAR 100 of that booking is refunded to the guest, the fee drops to SAR 3, because the platform fee follows the money you keep. All prices include VAT where it applies.
 <!-- src: website pricing page, decisions D-31 -->
 
 ## Is there a free trial?
-There is no time-limited trial, because the Accez property management system is free to join with no plans to buy. You can sign up and start straight away, and a 3% platform fee applies to bookings paid through Accez.
+The Accez property management system is free to join with no plans to buy, so you can sign up and start straight away. A 3% platform fee applies to bookings paid through Accez.
 <!-- src: decisions D-31 -->
 
 ## Is there an Enterprise plan? I manage a large portfolio.

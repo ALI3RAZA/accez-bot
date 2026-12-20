@@ -217,8 +217,8 @@ export async function chat(sessionId: string, message: string, mode: ChatMode = 
     const openForm = step === 'form'
     const ack = submitted && cls.intent === 'question' ? ackStep(countLeadOffers(sessionId, ackTexts())) : 'none'
     if (ack !== 'none') reply = `${reply}\n\n${ack === 'received' ? TX().received : TX().soon}`
-    // If the answer already asks for their details, the invitation is not repeated; the button is enough.
-    if (invite && !/details|بياناتك|بيانات/i.test(reply)) reply = `${reply}\n\n${TX().invite}`
+    // If the answer already asks for their details or offers the team, the invitation is not repeated; the button is enough.
+    if (invite && !/details|connect you|put you in touch|بياناتك|بيانات|تفاصيلك|إيصالك|ربطك|تواصل معك/i.test(reply)) reply = `${reply}\n\n${TX().invite}`
     if (openForm) reply = `${reply}\n\n${TX().handoff}`
     return done(reply, audience, { leadForm: openForm, offerTeam: !askSide && !openForm && (unanswered || (!support && guardrailTopic) || invite), askSide }, { intent: cls.intent, topScore, unanswered, tokensIn, tokensOut, chunkIds })
   } catch (err) {

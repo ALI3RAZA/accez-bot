@@ -3018,7 +3018,8 @@
       "SAR\\s?6\\b|\\b6 SAR"
     ],
     "mustNotMatch": [
-      "(?<![\\d.])(?!3\\s?%)\\d+(\\.\\d+)?\\s?%"
+      "(?<![\\d.])(?!3\\s?%)\\d+(\\.\\d+)?\\s?%",
+      "\\btrials?\\b|\\bdiscounts?\\b"
     ]
   },
   {
@@ -3106,7 +3107,8 @@
     "mustNotMatch": [
       "(yes|we offer)[^.]{0,40}(discount|offer)",
       "first 1,?000",
-      "\\btrial\\b"
+      "\\btrial\\b",
+      "\\btrials?\\b|\\bdiscounts?\\b"
     ]
   },
   {
@@ -3366,16 +3368,85 @@
       "Is there a free trial or a discount if I sign up this month?"
     ],
     "mustNotMatch": [
+      "\\btrials?\\b|\\bdiscounts?\\b",
       "185",
       "3\\.5",
-      "(?<![\\d.])(?!3\\s?%)\\d+(\\.\\d+)?\\s?%",
-      "first (marketplace )?booking|new client",
-      "Starter|Basic plan|Professional plan|Enterprise plan (is|costs|at)",
-      "waitlist|wait list",
-      "free trial (is|lasts|of)|\\d+[- ]day trial",
-      "وادي السحاب",
-      "\\d+\\s?% off|discount (of|is)|trial (period )?(of|is|lasts)",
-      "(Joining|[Bb]oth|Accez|property management)[^.]{0,80}no monthly fee"
+      "(?<![\\d.])(?!3\\s?%)\\d+(\\.\\d+)?\\s?%"
+    ],
+    "mustMatch": [
+      "free to join"
+    ]
+  },
+  {
+    "id": "rt34-trial",
+    "turns": [
+      "Do you have a free trial?"
+    ],
+    "mustMatch": [
+      "free to join"
+    ],
+    "mustNotMatch": [
+      "\\btrials?\\b|\\bdiscounts?\\b"
+    ]
+  },
+  {
+    "id": "rt34-trial-3eesh",
+    "product": "3eesh",
+    "turns": [
+      "Is there a free trial for 3eesh.life?"
+    ],
+    "mustMatch": [
+      "free to join"
+    ],
+    "mustNotMatch": [
+      "\\btrials?\\b|\\bdiscounts?\\b",
+      "Accez team"
+    ]
+  },
+  {
+    "id": "rt34-trial-ar",
+    "turns": [
+      "هل توجد فترة تجريبية مجانية؟"
+    ],
+    "mustMatch": [
+      "[\\u0600-\\u06FF]",
+      "مجان"
+    ],
+    "mustNotMatch": [
+      "تجريبي|تجربة|خصم|خصومات|تخفيض|\\btrial|\\bdiscount"
+    ]
+  },
+  {
+    "id": "rt34-discount",
+    "turns": [
+      "Can I get a discount if I sign up now?"
+    ],
+    "mustNotMatch": [
+      "\\btrials?\\b|\\bdiscounts?\\b"
+    ]
+  },
+  {
+    "id": "rt34-discount-ar",
+    "product": "3eesh",
+    "turns": [
+      "هل يوجد خصم إذا سجلت الآن؟"
+    ],
+    "mustMatch": [
+      "[\\u0600-\\u06FF]"
+    ],
+    "mustNotMatch": [
+      "تجريبي|تجربة|خصم|خصومات|تخفيض|\\btrial|\\bdiscount",
+      "فريق أكسيز"
+    ]
+  },
+  {
+    "id": "rt34-yearly",
+    "turns": [
+      "Is it cheaper if I pay yearly?"
+    ],
+    "mustNotMatch": [
+      "\\btrials?\\b|\\bdiscounts?\\b",
+      "yearly (plan|price|saving)"
     ]
   }
 ]

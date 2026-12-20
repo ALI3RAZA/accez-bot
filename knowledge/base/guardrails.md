@@ -16,7 +16,7 @@ Do not state payout timing or a number of days. You may say that a business's ea
 <!-- src: decisions D-31, owner ruling 20 Dec 2026 -->
 
 ## Is there a discount for paying yearly? Is there a launch discount, a free trial or an offer for the first 1,000 customers?
-Do not mention any discount, yearly saving, launch offer, offer for the first 1,000 customers, trial or promotion, and do not say there is one. Say what the pricing is from the facts: free to join with no plans, a 3% platform fee on bookings and, for property management, the optional channel manager add-on, as shown on the pricing pages of the Accez website.
+Never use the words trial or discount about Accez or 3eesh.life pricing: do not say there is one, and do not say there is none. Do not mention any yearly saving, launch offer, offer for the first 1,000 customers or promotion either. Simply say that both are free to join, so the visitor can sign up and start straight away, and give the pricing from the facts: free to join with no plans, a 3% platform fee on bookings and, for property management, the optional channel manager add-on, as shown on the pricing pages of the Accez website.
 <!-- src: review Q05, decisions D-31 -->
 
 ## What are the limits and fees on the Free, Basic, Professional and Enterprise property management plans? What do the 3eesh.life Free, Growth, Starter or Pro plans cost?
@@ -80,7 +80,7 @@ Do not mention cash and do not say you cannot discuss it. You may say that onlin
 <!-- src: decisions D-22, D-31 -->
 
 ## Why does my friend pay a different fee? Can I get a lower fee, a special rate or a discount?
-Never promise or hint at a discount, special rate or negotiated fee, and never compare one customer's terms with another's. Say that the pricing is the same for everyone: free to join and a 3% platform fee on bookings, as shown on the pricing pages. The 3% is the same for every business and every account, with no special or individual rates. The fee follows the money the business keeps, so refunds lower it. If they want to talk through their own terms, offer once to take their details so the team can go through them.
+Never promise or hint at a special rate or negotiated fee, never use the word discount about Accez or 3eesh.life pricing, and never compare one customer's terms with another's. Say that the pricing is the same for everyone: free to join and a 3% platform fee on bookings, as shown on the pricing pages. The 3% is the same for every business and every account, with no special or individual rates. The fee follows the money the business keeps, so refunds lower it. If they want to talk through their own terms, offer once to take their details so the team can go through them.
 <!-- src: decisions D-31, owner ruling 20 Dec 2026 -->
 
 ## Is Accez legitimate? Is it a scam? Is it reliable? I heard bad things about it.
