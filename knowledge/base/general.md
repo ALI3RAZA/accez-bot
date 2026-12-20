@@ -34,8 +34,8 @@ Accez handles both rental properties and sales properties, and each property has
 
 ## Reservations and channel connections
 
-Accez includes reservations as one of its property management areas. The property management system connects to online booking channels through RoomCloud, a channel manager offered as an optional add-on, so availability, rates and reservations sync with Airbnb, Booking.com and Expedia and can be managed together. The channel manager add-on costs SAR 112.50 a month (USD 30), VAT included where it applies. For a channel that is not named here, or for how a specific connection works, the Accez team can confirm the details once the person shares their details in the chat.
-<!-- src: decisions D-09, D-31, WEB-001, WEB-028, website pricing page -->
+Accez includes reservations as one of its property management areas. The property management system connects to online booking channels only through RoomCloud, a channel manager offered as an optional add-on, so availability, rates and reservations sync with Airbnb, Booking.com and Expedia and can be managed together. Without the add-on there is no sync with these channels. The channel manager add-on costs SAR 112.50 a month (USD 30), VAT included where it applies. For a channel that is not named here, or for how a specific connection works, the Accez team can confirm the details once the person shares their details in the chat.
+<!-- src: decisions D-09, D-31, WEB-001, WEB-028, website pricing page, owner ruling 20 Dec 2026 -->
 
 ## Work orders and maintenance
 
@@ -79,8 +79,8 @@ No. Accez property management and 3eesh.life are both free to join and have no p
 
 ## Is Accez property management free? What does it cost?
 
-Accez property management is free to join, with no plans to buy and no limits on properties, units, residents, staff, check-ins or work orders. It takes a 3% platform fee on every unit reservation and every service booking paid through Accez. Reservations that come in from Airbnb, Booking.com or Expedia through the channel manager carry no Accez platform fee, because those channels collect the payment. The optional channel manager add-on costs SAR 112.50 a month (USD 30). All prices include VAT where it applies. Pricing is on https://www.accez.cloud/pricing/property-managers/.
-<!-- src: website pricing page, decisions D-31 -->
+Accez property management is free to join, with no plans to buy and no limits on properties, units, residents, staff, check-ins or work orders. It takes a 3% platform fee on every unit reservation and every service booking paid through Accez. The 3% is the same for every account. The optional channel manager add-on costs SAR 112.50 a month (USD 30). All prices include VAT where it applies. Pricing is on https://www.accez.cloud/pricing/property-managers/.
+<!-- src: website pricing page, decisions D-31, owner ruling 20 Dec 2026 -->
 
 ## Pricing for large portfolios
 
@@ -89,8 +89,8 @@ There is no Enterprise plan and no separate price for large portfolios. Large po
 
 ## 3eesh.life pricing
 
-3eesh.life is free to join, with no monthly fee and no plans. It takes a 3% platform fee on every booking a customer makes through 3eesh.life, on the marketplace or on the business's own 3eesh.life booking page, whether the customer pays online or at the venue. Bookings the business adds itself, for example a phone or walk in booking entered in the calendar, carry no platform fee, unless the customer pays for it through the platform, in which case the 3% applies. There are no staff or service limits. The 3% platform fee is separate from any payment processing fees that apply. Processing fees depend on the provider (Stripe or Tap), the payment method and the merchant agreement. Pricing is on https://www.accez.cloud/pricing/3eesh-life/.
-<!-- src: website pricing page, decisions D-31 -->
+3eesh.life is free to join, with no monthly fee and no plans. It takes a 3% platform fee on every booking a customer makes through 3eesh.life, on the marketplace or on the business's own 3eesh.life booking page, whether the customer pays online or at the venue. The 3% is the same for every business. There are no staff or service limits. The 3% platform fee is separate from any payment processing fees that apply. Processing fees depend on the provider (Stripe or Tap), the payment method and the merchant agreement. Pricing is on https://www.accez.cloud/pricing/3eesh-life/.
+<!-- src: website pricing page, decisions D-31, owner ruling 20 Dec 2026 -->
 
 ## How much does Accez cost
 
@@ -104,23 +104,23 @@ There is no time-limited trial, because there is nothing to buy first: Accez pro
 
 ## Platform fees
 
-Both solutions charge a 3% platform fee per booking. On 3eesh.life it applies to every booking a customer makes through 3eesh.life, on the marketplace or on the business's own 3eesh.life booking page, whether the customer pays online or at the venue; bookings the business adds itself carry no platform fee unless the customer pays for them through the platform. On Accez property management it applies to every unit reservation and every service booking paid through Accez; reservations from Airbnb, Booking.com or Expedia carry no Accez platform fee, because those channels collect the payment, and reservations staff enter themselves carry the fee only when paid through Accez. The 3% platform fee is separate from any payment processing fees that apply. Processing fees depend on the provider (Stripe or Tap), the payment method and the merchant agreement.
-<!-- src: website pricing pages, decisions D-31 -->
+Both solutions charge a 3% platform fee per booking. The 3% is the same for every business and every account: there are no special or individual rates. On 3eesh.life it applies to every booking a customer makes through 3eesh.life, on the marketplace or on the business's own 3eesh.life booking page, whether the customer pays online or at the venue. On Accez property management it applies to every unit reservation and every service booking paid through Accez. The 3% platform fee is separate from any payment processing fees that apply. Processing fees depend on the provider (Stripe or Tap), the payment method and the merchant agreement.
+<!-- src: website pricing pages, decisions D-31, owner ruling 20 Dec 2026 -->
 
 ## What is the 3% platform fee calculated on? Can you give an example?
 
-The 3% is calculated on the amount the customer pays for the booking, after any discount, including any extras booked with it. On 3eesh.life, tips are excluded and pass to the business in full. For example, a SAR 200 booking paid online has a platform fee of SAR 6, deducted from the payout. On 3eesh.life, the same SAR 200 booking paid at the venue has a platform fee of SAR 6, billed to the business later.
-<!-- src: website pricing pages, decisions D-31 -->
+The 3% is calculated on the amount the customer pays for the booking, after any discount, including any extras booked with it. For example, a SAR 200 booking paid online has a platform fee of SAR 6, deducted from the payout. On 3eesh.life, the same SAR 200 booking paid at the venue has a platform fee of SAR 6, billed to the business later.
+<!-- src: website pricing pages, decisions D-31, owner ruling 20 Dec 2026 -->
 
 ## How is the platform fee collected?
 
-When a booking is paid online through the platform, the 3% platform fee is deducted from the payout. On 3eesh.life, when the customer pays at the venue, the fee is billed to the business later: the business keeps a card or bank account on file, or signs an agreement to be invoiced. When the business adds the card or bank account for this, it authorises 3eesh.life to charge it for these fees. Unpaid fees remain payable, including after the account is closed.
-<!-- src: website pricing pages, 3eesh.life Terms, decisions D-31 -->
+When a booking is paid online through the platform, the 3% platform fee is deducted from the payout. On 3eesh.life, when the customer pays at the venue, the fee is billed to the business later: the business keeps a card or bank account on file, or signs an agreement to be invoiced. Bookings the business marks as cancelled or as a no show, where it keeps nothing, are not billed. Where a 3eesh.life booking is taken with a deposit, the part of the fee on the deposit is charged when the deposit is paid, and the rest is billed later only if the booking goes ahead. When the business adds the card or bank account for this, it authorises 3eesh.life to charge it for these fees. Unpaid fees remain payable, including after the account is closed.
+<!-- src: website pricing pages, 3eesh.life Terms, decisions D-31, owner ruling 20 Dec 2026 -->
 
 ## What happens to the platform fee when a booking is refunded, cancelled or a no show?
 
-The platform fee follows the money the business keeps. If the customer gets a full refund, the platform fee on that booking is reversed in full. If the customer gets a partial refund, the platform fee is reduced in proportion: for example, on a SAR 200 booking with SAR 100 refunded to the customer, the fee drops from SAR 6 to SAR 3. If a booking is cancelled or is a no show and the business keeps nothing, there is no platform fee. If the business keeps a deposit or a cancellation or no show charge, the fee is 3% of the amount kept. Card processing fees on refunds follow the payment processor's own rules.
-<!-- src: website pricing pages and refund policies, decisions D-31 -->
+The platform fee follows the money the business keeps. If the customer gets a full refund, the platform fee on that booking is reversed in full. A refund of the full amount the business approves counts as a full refund, even where the payment processor keeps its own fee. If the customer gets a partial refund, the platform fee is reduced in proportion: for example, on a SAR 200 booking with SAR 100 refunded to the customer, the fee drops from SAR 6 to SAR 3. If a booking is cancelled or is a no show and the business keeps nothing, there is no platform fee. If the business keeps a deposit or a cancellation or no show charge, the fee is 3% of the amount kept. Card processing fees on refunds follow the payment processor's own rules.
+<!-- src: website pricing pages and refund policies, decisions D-31, owner ruling 20 Dec 2026 -->
 
 ## Do the prices include VAT?
 
@@ -149,8 +149,8 @@ Accez works in English and Arabic. The Arabic experience uses a right-to-left la
 
 ## Region and company
 
-Accez is built for the Saudi Arabia market. Accez is operated by Cloud Valley LLC, a company registered in the Kingdom of Saudi Arabia, and the team is based in Riyadh. 3eesh.life is also a product of Cloud Valley LLC. Prices on the website are shown in Saudi riyals (SAR), and both solutions work in English and Arabic.
-<!-- src: owner, WEB-001, WEB-007, WEB-008, website About page, decisions D-29 -->
+Accez is built for the Saudi Arabia market. Accez is operated by Cloud Valley LLC, a company registered in the Kingdom of Saudi Arabia, and the team is based in Riyadh. 3eesh.life is also a product of Cloud Valley LLC. In Arabic the company's name is شركة كلاود فالي. Prices on the website are shown in Saudi riyals (SAR), and both solutions work in English and Arabic.
+<!-- src: owner, WEB-001, WEB-007, WEB-008, website About page, decisions D-29, owner ruling 20 Dec 2026 -->
 
 ## Saudi government and e-invoicing integrations
 

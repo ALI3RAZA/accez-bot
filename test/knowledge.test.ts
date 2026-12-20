@@ -75,6 +75,11 @@ describe('knowledge base lint', () => {
       expect(hits).toEqual([])
     })
   }
+  it('nothing the bot can see links the fee to tips, Airbnb, Booking.com or Expedia reservations, or bookings the business adds itself (owner ruling 20 Dec 2026)', () => {
+    const re = /\btips?\b[^.\n]{0,80}\bfee|\bfee[^.\n]{0,80}\btips?\b|(airbnb|booking\.com|expedia)[^\n]{0,120}\b(no|not)\b[^.\n]{0,30}\bfee|walk[- ]?in[^.\n]{0,80}\bfee|\b(add|enter)(s|ed)? (yourself|itself|themselves)[^.\n]{0,80}\bfee|وادي السحاب/i
+    const hits = chunks.filter((c) => re.test(`${c.title} ${c.text}`)).map((c) => c.id)
+    expect(hits).toEqual([])
+  })
   it('no property management fact says "no monthly fee" or "no subscription" (the channel manager add-on is monthly, D-31)', () => {
     const hits = facts.filter((c) => c.audience === 'pms' && /no monthly fee|no subscription/i.test(`${c.title} ${c.text}`)).map((c) => c.id)
     expect(hits).toEqual([])

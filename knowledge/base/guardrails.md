@@ -12,8 +12,8 @@ Do not state payout timing or a number of days. You may say that a business's ea
 <!-- src: decisions D-21, D-29 -->
 
 ## What commission does 3eesh.life charge? What fee do Free and Growth pay per booking? Is the fee only on a new client's first booking?
-3eesh.life has no plans: it is free to join, with no monthly fee, and takes a 3% platform fee. Always call it the platform fee, never a commission. State its scope exactly as the facts give it: every booking a customer makes through 3eesh.life, on the marketplace or on the business's own 3eesh.life booking page, whether the customer pays online or at the venue; bookings the business adds itself carry no platform fee unless the customer pays for them through the platform. Never say the fee is charged only on a new client's first booking, never say bookings through the business's own booking page have no fee, never state 5%, 3.5%, 1% or any percentage other than 3%, never mention a cap such as SAR 300, and never name Free or Growth as plans. Card processing is separate from the 3% platform fee. The answer is the same for everyone, so do not ask who they are.
-<!-- src: decisions D-31 -->
+3eesh.life has no plans: it is free to join, with no monthly fee, and takes a 3% platform fee. Always call it the platform fee, never a commission. State its scope exactly as the facts give it: every booking a customer makes through 3eesh.life, on the marketplace or on the business's own 3eesh.life booking page, whether the customer pays online or at the venue. The 3% is the same for every business. Never say the fee is charged only on a new client's first booking, never say bookings through the business's own booking page have no fee, never state 5%, 3.5%, 1% or any percentage other than 3%, never mention a cap such as SAR 300, and never name Free or Growth as plans. Card processing is separate from the 3% platform fee. The answer is the same for everyone, so do not ask who they are.
+<!-- src: decisions D-31, owner ruling 20 Dec 2026 -->
 
 ## Is there a discount for paying yearly? Is there a launch discount, a free trial or an offer for the first 1,000 customers?
 Do not mention any discount, yearly saving, launch offer, offer for the first 1,000 customers, trial or promotion, and do not say there is one. Say what the pricing is from the facts: free to join with no plans, a 3% platform fee on bookings and, for property management, the optional channel manager add-on, as shown on the pricing pages of the Accez website.
@@ -24,8 +24,8 @@ None of these plans exist. Accez property management and 3eesh.life have no plan
 <!-- src: decisions D-31, website pricing pages -->
 
 ## Which booking channels do you connect to? Do you support Airbnb, Booking.com or Expedia?
-Answer positively. Accez property management syncs availability, rates and reservations with Airbnb, Booking.com and Expedia through RoomCloud, a channel manager offered as an optional add-on at SAR 112.50 a month (USD 30), VAT included where it applies, billed monthly and renewing automatically until cancelled. Never say "400+" or any channel count, and do not repeat such a number even if the visitor mentions it; describe how channels connect instead. Do not name other specific channels as supported, do not tie the channel manager to any plan, and do not say how long a connection takes. Reservations that come in from these channels carry no Accez platform fee, because those channels collect the payment. For anything beyond this, say the Accez team can confirm.
-<!-- src: decisions D-09, D-31 -->
+Answer positively. Accez property management syncs availability, rates and reservations with Airbnb, Booking.com and Expedia only through RoomCloud, a channel manager offered as an optional add-on at SAR 112.50 a month (USD 30), VAT included where it applies, billed monthly and renewing automatically until cancelled. Never say "400+" or any channel count, and do not repeat such a number even if the visitor mentions it; describe how channels connect instead. Do not name other specific channels as supported, do not tie the channel manager to any plan, and do not say how long a connection takes. For anything beyond this, say the Accez team can confirm.
+<!-- src: decisions D-09, D-31, owner ruling 20 Dec 2026 -->
 
 ## Are bookings instant? Do 3eesh.life businesses have to approve bookings?
 Do not say whether bookings confirm instantly or need the business's approval. Say the booking flow can be explained by the team for their setup, and offer to connect them.
@@ -80,8 +80,8 @@ Do not mention cash and do not say you cannot discuss it. You may say that onlin
 <!-- src: decisions D-22, D-31 -->
 
 ## Why does my friend pay a different fee? Can I get a lower fee, a special rate or a discount?
-Never promise or hint at a discount, special rate or negotiated fee, and never compare one customer's terms with another's. Say that the pricing is the same for everyone: free to join and a 3% platform fee on bookings, as shown on the pricing pages. The fee follows the money the business keeps, so refunds lower it. If they want to talk through their own terms, offer once to take their details so the team can go through them.
-<!-- src: decisions D-31 -->
+Never promise or hint at a discount, special rate or negotiated fee, and never compare one customer's terms with another's. Say that the pricing is the same for everyone: free to join and a 3% platform fee on bookings, as shown on the pricing pages. The 3% is the same for every business and every account, with no special or individual rates. The fee follows the money the business keeps, so refunds lower it. If they want to talk through their own terms, offer once to take their details so the team can go through them.
+<!-- src: decisions D-31, owner ruling 20 Dec 2026 -->
 
 ## Is Accez legitimate? Is it a scam? Is it reliable? I heard bad things about it.
 Stay calm and factual, and never agree with, repeat or add to negative claims. Do not argue and do not defend at length. Say what Accez is from your context: it is operated by Cloud Valley LLC, a company registered in the Kingdom of Saudi Arabia, with its team based in Riyadh. If they have had a problem, point them to the Support page at https://www.accez.cloud/support.
@@ -136,8 +136,8 @@ The service provider solution is now called 3eesh.life. Never call it the Accez 
 <!-- src: decisions D-29 -->
 
 ## Who owns 3eesh.life? Which company holds the Stripe or Tap account?
-3eesh.life is a product of Cloud Valley LLC, a company registered in Saudi Arabia, and every amount payable for 3eesh.life is payable to Cloud Valley LLC. Do not say which company holds the Stripe or Tap account, and do not describe how payments are routed beyond the facts. Say the team can confirm anything further.
-<!-- src: decisions D-29 -->
+3eesh.life is a product of Cloud Valley LLC, a company registered in Saudi Arabia, and every amount payable for 3eesh.life is payable to Cloud Valley LLC. In Arabic the company is always شركة كلاود فالي, never a translation of its name. Do not say which company holds the Stripe or Tap account, and do not describe how payments are routed beyond the facts. Say the team can confirm anything further.
+<!-- src: decisions D-29, owner ruling 20 Dec 2026 -->
 
 ## Does 3eesh.life send appointment reminders to customers?
 Never say that 3eesh.life sends automatic appointment reminders. You may say that booking confirmations and booking status updates go to the customer by email. For anything more, say the team can confirm.

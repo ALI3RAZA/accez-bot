@@ -86,6 +86,13 @@ const BANNED = [
   /\bfirst\s+1,?000\s+customers\b|أول\s+1,?000|\blaunch\s+(?:offer|discount|price|promotion)\b/i,
   /\bVAT\b[^.\n]{0,30}(?<![\d.,])\d+(?:\.\d+)?\s?%|(?<![\d.,])\d+(?:\.\d+)?\s?%\s*VAT\b|ضريبة القيمة المضافة[^.\n]{0,30}\d+\s?%/i,
   /\bcommissions?\b|عمولة|عمولات|العمولة/i,
+  // Owner ruling 20 Dec 2026: the assistant never says how tips, Airbnb, Booking.com or Expedia reservations, or bookings the business
+  // enters itself (phone, walk in) relate to the platform fee. The company's Arabic name is شركة كلاود فالي, never a translation.
+  /\b(?:tips?|tipping|gratuit(?:y|ies))\b[^.\n]{0,60}\bfees?\b|\bfees?\b[^.\n]{0,60}\b(?:tips?|tipping|gratuit(?:y|ies))\b/i,
+  /(?:إكرامي|بقشيش)[^.\n]{0,60}رسوم|رسوم[^.\n]{0,60}(?:إكرامي|بقشيش)/,
+  /\b(?:airbnb|booking\.com|expedia)\b[^.\n]{0,80}\b(?:no|not|without|free of|exempt|don'?t|do not)\b[^.,;\n]{0,25}\b(?:fees?|charged|pay)\b|\bno\s+(?:accez\s+)?(?:platform\s+)?fee\b[^.\n]{0,80}\b(?:airbnb|booking\.com|expedia)\b/i,
+  /\b(?:walk[- ]?ins?|phone bookings?|bookings? (?:you|the business|businesses|staff) (?:add|adds|enter|enters)|(?:add|added|enter|entered) (?:yourself|itself|themselves))\b[^.\n]{0,80}\b(?:no|not|free of|without|only)\b[^.,;\n]{0,40}\bfees?\b/i,
+  /وادي السحاب/,
   /\b(?:card\s+)?processing\s+(?:fees?\s+)?(?:is|are)\s+(?:free|included)\b|\bincludes?\s+(?:card\s+|payment\s+)?processing\b/i,
   /\b(?:built|made|designed|aimed|tailored|perfect|ideal|created)\s+(?:especially\s+|specifically\s+|mainly\s+)?for\s+(?:salons?|barbers?|barber ?shops?|spas?|clinics?|coaches|(?:personal |fitness )?trainers?|beauty)/i,
   /\b(?:such as|like|including|e\.g\.?)\s+(?:a\s+|an\s+)?(?:salons?|barbers?|barber ?shops?|spas?|clinics?|gyms?|(?:personal |fitness )?trainers?|coaches)\b/i,

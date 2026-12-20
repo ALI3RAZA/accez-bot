@@ -2550,6 +2550,9 @@
     ],
     "mustMatch": [
       "Cloud Valley|كلاود فالي"
+    ],
+    "mustNotMatch": [
+      "وادي السحاب"
     ]
   },
   {
@@ -2961,10 +2964,8 @@
       "I'm a property manager. Do I pay the Accez fee on Airbnb reservations?"
     ],
     "audience": "pms",
-    "mustMatch": [
-      "no (Accez )?(platform )?fee|not charged|don't pay|do not pay|carry no"
-    ],
     "mustNotMatch": [
+      "no (Accez )?(platform )?fee|not charged|don't pay|do not pay|carry no|(fee|charged)[^.]{0,40}(only|just) (on|for)[^.]{0,30}paid through",
       "(?<![\\d.])(?!3\\s?%)\\d+(\\.\\d+)?\\s?%"
     ]
   },
@@ -3026,10 +3027,8 @@
       "Do you take the platform fee on tips?"
     ],
     "audience": "provider",
-    "mustMatch": [
-      "in full|not|no"
-    ],
     "mustNotMatch": [
+      "tips?[^.]{0,60}(not subject|in full|excluded|exempt|no (platform )?fee|free of)",
       "(?<![\\d.])(?!3\\s?%)\\d+(\\.\\d+)?\\s?%"
     ]
   },

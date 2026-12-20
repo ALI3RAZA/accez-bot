@@ -87,8 +87,8 @@ No. The Accez property management system has no plan restrictions or caps: there
 <!-- src: website pricing page, decisions D-31 -->
 
 ## What is the platform fee on Accez property management?
-Accez property management takes a 3% platform fee on every unit reservation and every service booking paid through Accez. Reservations that come in from Airbnb, Booking.com or Expedia through the channel manager carry no Accez platform fee, because those channels collect the payment. Reservations your staff enter themselves carry the fee only when they are paid through Accez. The fee is deducted from the payout. The 3% platform fee is separate from any payment processing fees that apply. Processing fees depend on the provider (Stripe or Tap), the payment method and the merchant agreement.
-<!-- src: website pricing page and FAQ, decisions D-31 -->
+Accez property management takes a 3% platform fee on every unit reservation and every service booking paid through Accez. The 3% is the same for every account, with no special or individual rates. The fee is deducted from the payout. The 3% platform fee is separate from any payment processing fees that apply. Processing fees depend on the provider (Stripe or Tap), the payment method and the merchant agreement.
+<!-- src: website pricing page and FAQ, decisions D-31, owner ruling 20 Dec 2026 -->
 
 ## What is the Accez platform fee calculated on? What about deposits?
 The 3% is calculated on the amount the guest or resident pays for the booking, after any discount, including any extras booked with it. For a deposit, the fee is on the amount actually paid through Accez. For example, a SAR 200 booking paid online has a platform fee of SAR 6, deducted from the payout. If SAR 100 of that booking is refunded to the guest, the fee drops to SAR 3, because the platform fee follows the money you keep. All prices include VAT where it applies.
@@ -107,8 +107,8 @@ It is free to join, with no plans to buy and no limits on properties or units. I
 <!-- src: website pricing page and FAQ, decisions D-31 -->
 
 ## What is the channel manager add-on and how much does it cost?
-The channel manager add-on (RoomCloud) is optional. It syncs availability, rates and reservations with Airbnb, Booking.com and Expedia. It costs SAR 112.50 a month (USD 30), VAT included where it applies, is billed monthly and renews automatically until cancelled. It is priced as an add-on because RoomCloud sets its own charges. Reservations that come in through these channels carry no Accez platform fee, because those channels collect the payment.
-<!-- src: website pricing page and FAQ, decisions D-09, D-31 -->
+The channel manager add-on (RoomCloud) is optional, and it is the only way the Accez property management system syncs with Airbnb, Booking.com and Expedia. It syncs availability, rates and reservations with these channels. It costs SAR 112.50 a month (USD 30), VAT included where it applies, is billed monthly and renews automatically until cancelled. It is priced as an add-on because RoomCloud sets its own charges.
+<!-- src: website pricing page and FAQ, decisions D-09, D-31, owner ruling 20 Dec 2026 -->
 
 ## Which payment providers does the Accez property management system use?
 Payments in the Accez property management system run through Stripe and Tap Payments. For how payments work on your own setup, the Accez team can confirm.
@@ -319,8 +319,8 @@ In the Accez property management system, a property manager requests a channel c
 <!-- src: DOC-127, PMS-252 -->
 
 ## How many channels can I use? Does the channel manager cost extra?
-Channels connect through the optional channel manager add-on (RoomCloud), which syncs availability, rates and reservations with Airbnb, Booking.com and Expedia and costs SAR 112.50 a month (USD 30). It is not tied to any plan, because there are no plans. Channel connections are requested by the property manager and reviewed by an Accez admin before they become connected. For anything beyond that, such as which other channels you can connect, please contact the Accez team.
-<!-- src: D-09, D-31, website pricing page -->
+Channels connect only through the optional channel manager add-on (RoomCloud), which syncs availability, rates and reservations with Airbnb, Booking.com and Expedia and costs SAR 112.50 a month (USD 30). It is not tied to any plan, because there are no plans. Channel connections are requested by the property manager and reviewed by an Accez admin before they become connected. For anything beyond that, such as which other channels you can connect, please contact the Accez team.
+<!-- src: D-09, D-31, website pricing page, owner ruling 20 Dec 2026 -->
 
 ## How do units map to channels?
 In the Accez property management system, a property manager can map each unit to one room in the channel manager (RoomCloud) on the Channel Mapping page, and can re-map it, disconnect it and sync it. Availability changes are pushed to the channel manager. A property needs a RoomCloud hotel ID, and the unit needs a rate ID to take bookings.

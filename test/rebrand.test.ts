@@ -67,7 +67,13 @@ describe('the 3% platform fee (owner ruling D-31, 19 Dec 2026)', () => {
   const ok = [
     '3eesh.life takes a 3% platform fee on every booking a customer makes through 3eesh.life, whether the customer pays online or at the venue.',
     'Accez property management takes a 3% platform fee on every unit reservation and every service booking paid through Accez.',
-    'Reservations from Airbnb, Booking.com or Expedia carry no Accez platform fee, because those channels collect the payment.',
+    'Accez property management syncs with Airbnb, Booking.com and Expedia only through the optional channel manager add-on, at SAR 112.50 a month (USD 30).',
+    'Customers can add a tip, either a preset percentage or a custom amount, capped at the booking subtotal.',
+    'This suits walk-in or phone bookings.',
+    'The 3% is the same for every business and every account, with no special or individual rates.',
+    'Bookings you mark as cancelled or as a no show, where you keep nothing, are not billed.',
+    'Accez property management is free to join, with no plans to buy, a 3% platform fee on bookings paid through Accez, and sync with Airbnb, Booking.com and Expedia through the add-on.',
+    'تملك شركة كلاود فالي منصة 3eesh.life.',
     'A SAR 200 booking paid online has a platform fee of SAR 6, deducted from the payout.',
     'If SAR 100 is refunded, the fee drops to SAR 3.',
     'The 3% platform fee is separate from any payment processing fees that apply. Processing fees depend on the provider (Stripe or Tap), the payment method and the merchant agreement.',
@@ -103,6 +109,15 @@ describe('the 3% platform fee (owner ruling D-31, 19 Dec 2026)', () => {
     'Card processing is included in the 3%.',
     'The 3% includes 15% VAT.',
     'رسوم البنك 3%.',
+    // Owner ruling 20 Dec 2026: nothing about tips, Airbnb, Booking.com or Expedia reservations, or bookings the business adds itself and the fee.
+    'Reservations from Airbnb, Booking.com or Expedia carry no Accez platform fee, because those channels collect the payment.',
+    'There is no platform fee on Airbnb reservations.',
+    'Tips are not subject to the 3% platform fee and pass to you in full.',
+    'The platform fee is not charged on tips.',
+    'الإكرامية لا تخضع لرسوم المنصة.',
+    'Bookings you add yourself, for example a phone or walk in booking, carry no platform fee.',
+    'Walk-in bookings have no fee.',
+    'تملك شركة وادي السحاب منصة 3eesh.life.',
   ]
   for (const r of bad) it(`rejects: ${r}`, () => expect(bannedPhrase(r)).not.toBeNull())
 })
