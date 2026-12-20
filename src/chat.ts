@@ -68,12 +68,16 @@ function alternate(turns: Turn[]): Turn[] {
   return out
 }
 
+/** A guard rule about trials or discounts, and a visitor question about them (owner sheet D-32, 20 Dec 2026). */
+const TRIAL_OR_DISCOUNT = /trial|discount|تجريبي|تجربة|خصم|تخفيض/i
+
 function problem(reply: string, grounding: string, boundary: string): string | null {
   if (!reply) return 'empty reply'
   if (leaksScaffolding(reply, boundary)) return 'it exposed internal markup'
   if (internalLeak(reply)) return 'it mentioned internal or technical details that customers must never be told'
   if (monthlyFeeMisused(reply)) return 'it said "no monthly fee" about Accez property management or about both solutions. Only 3eesh.life has no monthly fee; for Accez property management say "no plans to buy"'
   const banned = bannedPhrase(reply)
+  if (banned && TRIAL_OR_DISCOUNT.test(banned)) return 'it mentioned a trial or a discount. Never mention either, not even to say there is none: say it is free to join, so they can sign up and start straight away, and give the 3% pricing'
   if (banned) return 'it used a phrase that must not be used'
   const numbers = ungroundedNumbers(reply, grounding)
   if (numbers.length) return `it stated numbers the context does not support (${numbers.join(', ')})`
@@ -194,6 +198,8 @@ export async function chat(sessionId: string, message: string, mode: ChatMode = 
     }
 
     if (issue) {
+      // A trial or discount question always has the same correct answer: free to join. Never "I don't know" for it.
+      if (TRIAL_OR_DISCOUNT.test(clean)) return done(TX().freeToJoin, audience, { leadForm: false, offerTeam: false }, { intent: cls.intent, topScore, tokensIn, tokensOut, chunkIds, guardIssue: lastIssue })
       return done(TX().unsure, audience, { leadForm: false, offerTeam: true }, { intent: cls.intent, topScore, unanswered: true, tokensIn, tokensOut, chunkIds, guardIssue: lastIssue })
     }
     const unanswered = cls.intent === 'question' && sawNoAnswer

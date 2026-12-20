@@ -185,3 +185,18 @@ describe('no trial or discount talk, not even a denial (owner sheet D-32, 20 Dec
     ]) expect(bannedPhrase(ok), ok).toBeNull()
   })
 })
+
+describe('fixed free-to-join answer for trial or discount questions', () => {
+  it('passes every guard and never mentions a trial or discount', () => {
+    for (const lang of ['en', 'ar'] as const) {
+      for (const product of ['accez', '3eesh'] as const) {
+        const t = textFor(lang, product).freeToJoin
+        expect(bannedPhrase(t), t).toBeNull()
+        expect(monthlyFeeMisused(t), t).toBe(false)
+        expect(t).not.toMatch(/trial|discount|تجريبي|تجربة|خصم|تخفيض|185|3\.5|5%/i)
+        expect(t).toMatch(/3%/)
+      }
+    }
+    expect(textFor('en', '3eesh').freeToJoin).not.toMatch(/Accez/)
+  })
+})
